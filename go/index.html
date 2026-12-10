@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Amp Room">
+<meta name="theme-color" content="#14161a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Amp Room</title>
+<script>
+  // /go = Amp Room Go: no PC, the page talks to the amp itself (Bluetooth in Bluefy, or USB MIDI)
+  window.GO = /\/go(\/(index\.html)?)?$/.test(location.pathname);   // /go on the PC, …/go/ on GitHub Pages
+  if (GO) { document.documentElement.classList.add("goidle"); document.querySelector('link[rel=manifest]').href = "go-manifest.json"; document.querySelector('meta[name="apple-mobile-web-app-title"]').content = "Amp Go"; document.title = "Amp Room Go"; document.write('<script src="bt.js"><\/script>'); document.documentElement.classList.add("go"); }
+</script>
+<style>
+  :root { --bg:#14161a; --card:#1e2127; --line:#2c3038; --text:#e8eaed; --dim:#9aa0a6; --accent:#f39c12; --bad:#e74c3c; --ok:#2ecc71; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.4 -apple-system, system-ui, sans-serif;
+         padding: env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 24px); }
+  header { display:flex; align-items:center; gap:10px; padding:14px 0 8px; }
+  header h1 { font-size:20px; margin:0; flex:1; }
+  .dot { width:10px; height:10px; border-radius:50%; background:var(--bad); display:inline-block; }
+  .dot.on { background:var(--ok); }
+  button { font:inherit; color:var(--text); background:#2a2e36; border:1px solid var(--line); border-radius:10px; padding:9px 12px; }
+  button.primary { background:var(--accent); color:#111; border-color:var(--accent); font-weight:600; }
+  button:active { transform:scale(0.97); }
+  .presets { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin:6px 0 4px; }
+  .pbtn { aspect-ratio:1; border-radius:50%; border:3px solid transparent; font-weight:700; font-size:17px;
+          display:flex; align-items:center; justify-content:center; padding:0; }
+  .pbtn.active { border-color:var(--text); box-shadow:0 0 14px rgba(255,255,255,.35); }
+  .pnames { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; font-size:10px; color:var(--dim); text-align:center; margin-bottom:10px; }
+  .banner { display:none; background:#3a2a10; border:1px solid var(--accent); border-radius:12px; padding:10px 12px; margin:8px 0; }
+  .banner.show { display:block; }
+  .banner .row { display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px; margin:10px 0; }
+  .card.off { opacity:.55; }
+  .chead { display:flex; align-items:center; gap:10px; }
+  .chead .title { font-weight:700; text-transform:uppercase; font-size:13px; letter-spacing:.06em; width:62px; color:var(--dim); }
+  select { flex:1; font:inherit; color:var(--text); background:#2a2e36; border:1px solid var(--line); border-radius:10px; padding:8px; min-width:0; }
+  .sw { position:relative; width:50px; height:30px; flex:none; }
+  .sw input { display:none; }
+  .sw span { position:absolute; inset:0; background:#444; border-radius:15px; transition:.15s; }
+  .sw span::after { content:""; position:absolute; left:3px; top:3px; width:24px; height:24px; border-radius:50%; background:#fff; transition:.15s; }
+  .sw input:checked + span { background:var(--ok); }
+  .sw input:checked + span::after { transform:translateX(20px); }
+  html, body, button, input, select, label { touch-action: manipulation; }
+  button { -webkit-user-select:none; user-select:none; }
+  .knob { display:grid; grid-template-columns:74px 36px 1fr 36px 58px; align-items:center; gap:6px; margin-top:10px; }
+  .knob.plain { grid-template-columns:74px 1fr 58px; }
+  .step { width:36px; height:36px; padding:0; font-size:20px; line-height:1; border-radius:9px; }
+  .knob label { font-size:14px; color:var(--dim); }
+  .knob output { text-align:right; font-variant-numeric:tabular-nums; font-size:14px; }
+  input[type=range] { width:100%; accent-color:var(--accent); height:28px; }
+  .err { color:var(--bad); font-size:14px; min-height:20px; }
+  .muted { color:var(--dim); font-size:13px; }
+  .tempo { display:flex; gap:8px; align-items:center; margin-top:10px; }
+  .tempo .step { width:44px; height:44px; font-size:24px; }
+  #tempoIn { width:76px; font:700 22px/1 inherit; text-align:center; color:var(--text); background:#2a2e36; border:1px solid var(--line); border-radius:10px; padding:8px 4px; }
+  #cmp { display:none; position:sticky; top:0; z-index:5; background:var(--card); border:2px solid var(--accent); border-radius:14px; padding:12px; margin:8px 0; }
+  #cmp.show { display:block; }
+  #cmpWho { font-size:34px; font-weight:800; text-align:center; letter-spacing:.02em; }
+  #cmpWho.A { color:#5dd6f0; } #cmpWho.B { color:var(--accent); }
+  #cmpSub { text-align:center; color:var(--dim); font-size:14px; }
+  .bar { height:6px; background:var(--line); border-radius:3px; margin:10px 0; overflow:hidden; }
+  .bar div { height:100%; width:0; background:var(--accent); transition:width .25s linear; }
+  #cmp .row { display:flex; gap:6px; flex-wrap:wrap; justify-content:center; }
+  #cmp .row button.sel { background:var(--accent); color:#111; border-color:var(--accent); }
+  details summary { cursor:pointer; color:var(--dim); margin:14px 0 6px; }
+  #tunerView { display:none; position:fixed; inset:0; background:var(--bg); z-index:10; flex-direction:column; align-items:center;
+               padding: calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 16px); }
+  #tunerView.show { display:flex; }
+  #tunerView .top { width:100%; display:flex; justify-content:space-between; align-items:center; }
+  #tNote { font-size:120px; font-weight:800; line-height:1; margin-top:8vh; font-variant-numeric:tabular-nums; }
+  #tNote sup { font-size:40px; }
+  #tOct { color:var(--dim); font-size:22px; }
+  .meter { position:relative; width:100%; max-width:420px; height:70px; margin:28px 0 10px; }
+  .meter .scale { position:absolute; left:0; right:0; top:34px; height:2px; background:var(--line); }
+  .meter .tick { position:absolute; top:24px; width:2px; height:22px; background:var(--line); }
+  .meter .zone { position:absolute; left:calc(50% - 5%); width:10%; top:14px; height:42px; border-radius:6px; background:rgba(46,204,113,.18); }
+  #tNeedle { position:absolute; top:4px; width:4px; height:62px; margin-left:-2px; left:50%; background:var(--accent); border-radius:2px; transition:left .12s; }
+  #tNeedle.ok { background:var(--ok); }
+  #tCents { font-size:26px; font-weight:700; font-variant-numeric:tabular-nums; }
+  #tHint { color:var(--dim); margin-top:8px; text-align:center; min-height:44px; }
+  #tFreq { color:var(--dim); font-size:14px; margin-top:auto; }
+  .strings { display:flex; gap:6px; margin-top:22px; }
+  .strings span { width:42px; text-align:center; padding:6px 0; border-radius:8px; background:#2a2e36; color:var(--dim); font-weight:700; }
+  .strings span.on { background:var(--accent); color:#111; }
+  .go #pcCard, .go #monCard, .go #mixCard { display:none; }
+  #goCard, .go-only { display:none; } .go .go-only { display:block; } .go #goCard { display:block; }
+  .go #goCard.hide { display:none; }
+  .goidle #presets, .goidle #pnames, .goidle #banner, .goidle #blocks, .goidle .card:not(#goCard), .goidle details { display:none !important; }
+  #goCard button.primary { width:100%; padding:14px; font-size:18px; margin-top:8px; }
+  #goBk div { display:flex; gap:8px; align-items:center; margin-top:6px; font-size:13px; }
+  #goBk div span { flex:1; color:var(--dim); }
+</style>
+</head>
+<body>
+<header>
+  <span class="dot" id="dot"></span>
+  <h1>Amp Room</h1>
+  <button id="tunerBtn">Tuner</button>
+  <button id="connBtn">…</button>
+</header>
+<div class="err" id="err"></div>
+
+<div class="card" id="goCard">
+  <b>Amp Room Go</b> <span class="muted">· no PC: this phone talks to the amp itself</span>
+  <div class="muted" id="goHint" style="margin-top:6px">Amp on, MightyAmp app closed (the amp takes one Bluetooth controller). Then tap Connect and pick <b>NUX NGA-8BT</b>.</div>
+  <button class="primary" id="goConnect">Connect to the amp (Bluetooth)</button>
+  <button id="goUsb" style="width:100%;margin-top:8px">USB cable instead (laptop)</button>
+  <div class="muted" id="goOffline" style="margin-top:8px"></div>
+</div>
+
+<div class="presets" id="presets"></div>
+<div class="pnames" id="pnames"></div>
+
+<div class="banner" id="banner">
+  <b>Edited, not saved.</b> <span class="muted">Switching preset throws the edits away.</span>
+  <div class="row">
+    <button class="primary" id="saveBtn">Save to preset</button>
+    <button id="revertBtn">Undo all edits</button>
+    <button id="cmpBtn">Compare A/B</button>
+    <select id="cmpWith" style="flex:none;width:auto"><option value="">A = saved version</option><option value="1">A = preset 1</option><option value="2">A = preset 2</option><option value="3">A = preset 3</option><option value="4">A = preset 4</option><option value="5">A = preset 5</option><option value="6">A = preset 6</option><option value="7">A = preset 7</option></select>
+  </div>
+</div>
+
+<div id="cmp">
+  <div id="cmpWho">B</div>
+  <div id="cmpSub"></div>
+  <div class="bar"><div id="cmpBar"></div></div>
+  <div class="row">
+    <button id="cmpA">Hold A</button><button id="cmpB">Hold B</button><button id="cmpAuto">Auto</button>
+    <select id="cmpInt" style="flex:none;width:auto"><option value="3">3 s</option><option value="5" selected>5 s</option><option value="8">8 s</option></select>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <button id="cmpKeepB">Stop, keep B</button><button id="cmpKeepA">Stop, back to A</button>
+  </div>
+</div>
+
+<div class="card">
+  <div class="knob" style="margin-top:0"><label>Volume</label>
+    <input type="range" min="0" max="70" id="master"><output id="masterOut"></output></div>
+  <div class="muted">Preset volume (patch level). 50 = 0 dB.</div>
+</div>
+
+<div class="card" id="svCard">
+  <div class="chead"><span class="title" style="width:auto;flex:1">🔊 Same volume on all presets</span>
+    <label class="sw"><input type="checkbox" id="svOn"><span></span></label></div>
+  <div class="muted" id="svOut"></div>
+</div>
+
+<div class="card" id="pcCard">
+  <div class="chead"><span class="title" style="width:auto;flex:1">💻 PC playing mode</span>
+    <label class="sw"><input type="checkbox" id="pcOn"><span></span></label></div>
+  <div class="knob"><label>Boost</label><input type="range" min="1" max="24" id="pcBoost"><output></output></div>
+  <div class="muted" id="pcOut"></div>
+</div>
+
+<div class="card" id="monCard">
+  <div class="chead"><span class="title" style="width:auto;flex:1">🎧 Listen on PC</span>
+    <label class="sw"><input type="checkbox" id="monOn"><span></span></label></div>
+  <div class="muted" id="monOut"></div>
+  <div class="knob"><label>Guitar</label><input type="range" min="0" max="150" id="monGuitar"><output></output></div>
+  <div class="knob"><label>Headset</label><input type="range" min="0" max="100" id="monHeadset"><output></output></div>
+  <div class="muted">Guitar above 100% boosts it; very hard strums may crackle. Headset = the PC's whole output volume. Turn the amp's own volume knob down to quiet its speaker.</div>
+</div>
+
+<div class="card" id="mixCard">
+  <div class="chead"><span class="title" style="width:auto;flex:1">🎙 Guitar in mic</span>
+    <label class="sw"><input type="checkbox" id="mixOn"><span></span></label></div>
+  <div class="muted">Creates a microphone called <b>Mic + Guitar</b> (your mic + the amp). Pick it as the input in Discord, OBS etc. Muting your real mic keeps the guitar.</div>
+  <div class="knob"><label>Guitar</label><input type="range" min="0" max="150" id="mixGuitar"><output></output></div>
+  <div class="knob"><label>Mic</label><input type="range" min="0" max="150" id="mixMic"><output></output></div>
+  <div class="chead" style="margin-top:10px"><span style="flex:1">Nora hears Mic + Guitar</span>
+    <label class="sw"><input type="checkbox" id="mixNora"><span></span></label></div>
+</div>
+
+<div id="blocks"></div>
+
+<div class="card" id="drumCard">
+  <div class="chead"><span class="title">Drums</span>
+    <select id="drumStyle"></select>
+    <label class="sw"><input type="checkbox" id="drumOn"><span></span></label></div>
+  <div class="tempo"><button class="step" id="tm">−</button><input id="tempoIn" type="number" inputmode="numeric" min="40" max="300" value="120"><button class="step" id="tp">+</button>
+    <span class="muted">BPM</span><button id="tap" style="margin-left:auto">Tap</button></div>
+  <div class="knob"><label>Level</label><input type="range" min="0" max="100" id="drumLevel"><output></output></div>
+  <details><summary>Drum tone</summary>
+    <div class="knob"><label>Bass</label><input type="range" min="0" max="100" id="drumBass"><output></output></div>
+    <div class="knob"><label>Middle</label><input type="range" min="0" max="100" id="drumMiddle"><output></output></div>
+    <div class="knob"><label>Treble</label><input type="range" min="0" max="100" id="drumTreble"><output></output></div>
+  </details>
+</div>
+
+<details><summary>More</summary>
+  <div class="card">
+    <button id="factoryBtn">Load this slot's factory sound</button>
+    <p class="muted">Loads it live; tap Save to keep it. Every save backs up the old version first.</p>
+    <p class="muted go-only" id="goOffline2"></p>
+  </div>
+  <div class="card" id="goBkCard" style="display:none">
+    <b>Backups on this phone</b> <span class="muted">(made before each save; Load = play it live, then Save to keep)</span>
+    <div id="goBk"></div>
+  </div>
+</details>
+
+<div id="tunerView">
+  <div class="top"><b>Tuner</b><span class="muted">standard E A D G B E · A4 = 440 Hz</span><button id="tunerClose">Done</button></div>
+  <div id="tNote">–</div><div id="tOct">play one string</div>
+  <div class="meter"><div class="zone"></div><div class="scale"></div><div id="tNeedle"></div></div>
+  <div id="tCents"></div>
+  <div id="tHint"></div>
+  <div class="strings" id="tStrings"><span>E</span><span>A</span><span>D</span><span>G</span><span>B</span><span>e</span></div>
+  <div id="tFreq"></div>
+</div>
+
+<script>
+const COLORS = ["#2ecc71","#f1c40f","#e74c3c","#1f3a93","#5dd6f0","#ff7eb6","#f5f5f5"];
+const CNAMES = ["green","yellow","red","deep blue","cyan","pink","white"];
+const LABELS = {gate:"Gate", efx:"Pedal", amp:"Amp", cab:"Cab", mod:"Mod", delay:"Delay", reverb:"Reverb"};
+let T = null, S = null, P = null, busyUntil = 0, released = false;
+const $ = id => document.getElementById(id);
+
+async function api(path, body) {
+  if (window.GO) {
+    try { return await AMP_GO.api(path, body); } catch (e) { released = !!e.released; throw e; }
+  }
+  const r = await fetch("/api/" + path, body === undefined ? {} : {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+  const j = await r.json();
+  if (!r.ok) { released = !!j.released; throw new Error(j.error || r.status); }
+  return j;
+}
+function showErr(e) { $("err").textContent = e ? String(e.message || e) : ""; }
+function touch(ms=1500) { busyUntil = Date.now() + ms; }
+
+// throttled sender per key: sends at most every 100 ms, always the last value
+const pend = {}, timers = {};
+function sendSet(key, val) {
+  touch(); pend[key] = val;
+  if (timers[key]) return;
+  timers[key] = setTimeout(async () => {
+    const v = pend[key]; delete timers[key];
+    try { await api("set", {values: {[key]: v}}); showErr(); } catch (e) { showErr(e); }
+  }, 100);
+}
+
+function fmtVal(p, v) {
+  if (p.fmt === "decibelMPPro") return ((v/100*24-12) >= 0 ? "+" : "") + (v/100*24-12).toFixed(1) + " dB";
+  return v;
+}
+
+function renderPresets() {
+  $("presets").innerHTML = ""; $("pnames").innerHTML = "";
+  for (let i = 1; i <= 7; i++) {
+    const b = document.createElement("button");
+    b.className = "pbtn" + (S && S.active === i ? " active" : "");
+    b.style.background = COLORS[i-1]; b.style.color = i === 4 ? "#fff" : "#111";
+    b.textContent = i;
+    b.onclick = async () => {
+      if (S && S.edited && !confirm("Preset " + S.active + " has unsaved edits. Switch anyway?")) return;
+      touch(); try { await api("preset", {n:i}); await refresh(true); } catch (e) { showErr(e); } };
+    $("presets").appendChild(b);
+    const n = document.createElement("div");
+    n.textContent = P && P[i] ? P[i].blocks.amp.model : CNAMES[i-1];
+    $("pnames").appendChild(n);
+  }
+}
+
+// press = one step; keep holding = repeat, getting faster
+function holdRepeat(btn, fn) {
+  let t = null, n = 0;
+  const stop = () => { clearTimeout(t); t = null; };
+  const tick = () => { fn(); n++; t = setTimeout(tick, n < 5 ? 180 : n < 15 ? 90 : 40); };
+  btn.addEventListener("pointerdown", e => { e.preventDefault(); n = 0; fn(); t = setTimeout(tick, 400); });
+  for (const ev of ["pointerup","pointerleave","pointercancel"]) btn.addEventListener(ev, stop);
+  btn.addEventListener("contextmenu", e => e.preventDefault());
+}
+// add − / + buttons around every slider that doesn't have them yet
+function addSteppers(root) {
+  for (const r of root.querySelectorAll('.knob input[type=range]')) {
+    if (r.dataset.stepped) continue; r.dataset.stepped = 1;
+    const mk = (txt, d) => { const b = document.createElement("button"); b.className = "step"; b.type = "button"; b.textContent = txt;
+      holdRepeat(b, () => { const v = Math.max(+r.min, Math.min(+r.max, +r.value + d)); if (v !== +r.value) { r.value = v; r.dispatchEvent(new Event("input")); } }); return b; };
+    r.before(mk("−", -1)); r.after(mk("+", 1));
+  }
+}
+let blockSig = "";
+function renderBlocks() {
+  const live = S.live, host = $("blocks");
+  if (!document.activeElement || document.activeElement.id !== "master") { $("master").value = live.master; $("masterOut").textContent = fmtVal({fmt:"decibelMPPro"}, live.master); }
+  const sig = S.active + "|" + T.blocks.map(b => live.blocks[b].model + (live.blocks[b].on ? "+" : "-")).join(",");
+  if (sig === blockSig && host.children.length) {          // same layout: just update the values
+    for (const b of T.blocks) {
+      const blk = live.blocks[b];
+      for (const el of host.querySelectorAll(`[data-key^="${b}."]`)) {
+        const name = Object.keys(blk.knobs).find(n => `${b}.${n.toLowerCase().replace(/ /g,"")}` === el.dataset.key);
+        if (name === undefined || el === document.activeElement) continue;
+        if (el.type === "checkbox") el.checked = !!blk.knobs[name];
+        else { el.value = blk.knobs[name]; el.closest(".knob").querySelector("output").textContent = fmtVal({fmt: el.dataset.fmt}, blk.knobs[name]); }
+      }
+    }
+    return;
+  }
+  blockSig = sig; host.innerHTML = "";
+  for (const b of T.blocks) {
+    const blk = live.blocks[b], items = T.slots[b].items;
+    const it = items.find(x => x.name === blk.model) || {params:[]};
+    const card = document.createElement("div"); card.className = "card" + (blk.on ? "" : " off");
+    const head = document.createElement("div"); head.className = "chead";
+    head.innerHTML = `<span class="title">${LABELS[b]}</span>`;
+    const sel = document.createElement("select");
+    let lastCat = null, group = sel;
+    for (const x of items) {
+      if (x.category && x.category !== lastCat) { group = document.createElement("optgroup"); group.label = x.category; sel.appendChild(group); lastCat = x.category; }
+      const o = document.createElement("option"); o.value = o.textContent = x.name; if (x.name === blk.model) o.selected = true; group.appendChild(o);
+    }
+    if (items.length < 2) sel.disabled = true;
+    sel.onchange = async () => { touch(); try { await api("model", {block:b, name:sel.value}); await refresh(true); } catch (e) { showErr(e); } };
+    const sw = document.createElement("label"); sw.className = "sw";
+    sw.innerHTML = `<input type="checkbox" ${blk.on ? "checked" : ""}><span></span>`;
+    sw.querySelector("input").onchange = async ev => { touch(); try { await api("toggle", {block:b, on:ev.target.checked}); await refresh(true); } catch (e) { showErr(e); } };
+    head.append(sel, sw); card.appendChild(head);
+    for (const p of it.params) {
+      const v = blk.knobs[p.name];
+      const row = document.createElement("div"); row.className = "knob";
+      if (p.fmt === "brightModePro") {
+        row.className = "knob plain";
+        row.innerHTML = `<label>${p.name}</label><label class="sw"><input type="checkbox" data-key="${b}.${p.key}" ${v ? "checked" : ""}><span></span></label><output></output>`;
+        row.querySelector("input").onchange = ev => sendSet(`${b}.${p.key}`, ev.target.checked ? 1 : 0);
+      } else {
+        row.innerHTML = `<label>${p.name}</label><input type="range" min="0" max="100" value="${v}" data-key="${b}.${p.key}" data-fmt="${p.fmt}"><output>${fmtVal(p, v)}</output>`;
+        const r = row.querySelector("input"), o = row.querySelector("output");
+        r.oninput = () => { o.textContent = fmtVal(p, +r.value); sendSet(`${b}.${p.key}`, +r.value); };
+      }
+      card.appendChild(row);
+    }
+    host.appendChild(card);
+  }
+  addSteppers(host);
+}
+
+function renderDrums() {
+  const d = S.drums;
+  if (!$("drumStyle").options.length) {
+    let g = null, cat = null;
+    for (const x of T.drums) {
+      if (x.category !== cat) { g = document.createElement("optgroup"); g.label = cat = x.category; $("drumStyle").appendChild(g); }
+      const o = document.createElement("option"); o.value = x.value; o.textContent = x.name; g.appendChild(o);
+    }
+  }
+  $("drumStyle").value = d.style; $("drumOn").checked = !!d.enabled;
+  if (document.activeElement !== $("tempoIn")) $("tempoIn").value = d.tempo;
+  for (const [id, k] of [["drumLevel","level"],["drumBass","bass"],["drumMiddle","middle"],["drumTreble","treble"]]) {
+    $(id).value = d[k]; $(id).closest('.knob').querySelector('output').textContent = d[k];
+  }
+}
+let drumTimer = null, pendDrums = null;
+function sendDrums(patch) {
+  touch(); Object.assign(S.drums, patch); renderDrums();
+  pendDrums = Object.assign(pendDrums || {}, patch);   // send only what changed
+  clearTimeout(drumTimer); drumTimer = setTimeout(() => { const p = pendDrums; pendDrums = null; api("drums", p).catch(showErr); }, 120);
+}
+$("drumOn").onchange = e => sendDrums({enabled: e.target.checked ? 1 : 0});
+$("drumStyle").onchange = e => sendDrums({style: +e.target.value});
+holdRepeat($("tm"), () => sendDrums({tempo: Math.max(40, S.drums.tempo - 1)}));
+holdRepeat($("tp"), () => sendDrums({tempo: Math.min(300, S.drums.tempo + 1)}));
+$("tempoIn").onchange = e => { const v = Math.max(40, Math.min(300, Math.round(+e.target.value || 120))); e.target.value = v; sendDrums({tempo: v}); };
+$("tempoIn").onkeydown = e => { if (e.key === "Enter") e.target.blur(); };
+for (const [id, k] of [["drumLevel","level"],["drumBass","bass"],["drumMiddle","middle"],["drumTreble","treble"]])
+  $(id).oninput = e => sendDrums({[k]: +e.target.value});
+let taps = [];
+$("tap").onclick = () => {
+  const t = Date.now(); taps = taps.filter(x => t - x < 3000); taps.push(t);
+  if (taps.length > 1) { const avg = (taps[taps.length-1] - taps[0]) / (taps.length - 1); sendDrums({tempo: Math.round(60000 / avg)}); }
+};
+
+$("master").oninput = () => { const v = +$("master").value; $("masterOut").textContent = fmtVal({fmt:"decibelMPPro"}, v); sendSet("master", v); };
+$("saveBtn").onclick = async () => {
+  const n = S.active;
+  if (!confirm(`Overwrite preset ${n} (${CNAMES[n-1]}) with this sound? The old version is backed up first.`)) return;
+  try { const r = await api("save", {n}); showErr(); alert("Saved. Old version backed up to " + r.backup); await refresh(true, true); } catch (e) { showErr(e); }
+};
+$("revertBtn").onclick = async () => { touch(); try { await api("revert", {}); await refresh(true); } catch (e) { showErr(e); } };
+$("factoryBtn").onclick = async () => {
+  if (!confirm("Load the factory sound of preset " + S.active + " (live, not saved)?")) return;
+  touch(); try { await api("factory", {}); await refresh(true); } catch (e) { showErr(e); } };
+$("connBtn").onclick = async () => {
+  try {
+    if (released) { $("connBtn").textContent = "Connecting…"; await api("connect", {}); released = false; await refresh(true, true); }
+    else if (confirm("Disconnect Bluetooth so the phone app (MightyAmp / Mightier) can connect? (With the USB cable in, this app keeps working anyway.)")) { await api("release", {}); released = true; setConn(false); }
+  } catch (e) { showErr(e); setConn(false); }
+};
+
+function setConn(ok) {
+  $("dot").className = "dot" + (ok ? " on" : "");
+  const usb = ok && S && S.via === "USB";
+  $("connBtn").textContent = usb ? "USB" : ok ? "Free Bluetooth" : (released ? "Connect" : "Retry");
+  $("connBtn").disabled = usb;
+}
+
+async function refresh(force=false, presets=false) {
+  if (!force && Date.now() < busyUntil) return;
+  try {
+    if (!T) T = await api("tables");
+    if (!P || presets) P = await api("presets");
+    const prevGen = S && S.gen;
+    S = await api("state");
+    if (prevGen !== undefined && S.gen !== prevGen) { P = await api("presets"); blockSig = ""; }
+    try {   // pick up comparisons started elsewhere (another device or an agent)
+      const c = await api("compare"); renderCmp(c);
+      if (c.on && !cmpPoll) cmpPoll = setInterval(async () => { try { renderCmp(await api("compare")); } catch (e) {} }, 250);
+    } catch (e) {}
+    setConn(true); showErr();
+    if (cmpOn) { renderPresets(); return; }   // compare is flipping the sound; don't redraw knobs
+    $("banner").classList.toggle("show", S.edited);
+    $("saveBtn").textContent = `Save to preset ${S.active} (${CNAMES[S.active-1]})`;
+    renderPresets(); if (force || Date.now() >= busyUntil) renderBlocks(); renderDrums(); renderPc(S.pc); renderSv(S.sv);
+  } catch (e) { setConn(false); showErr(e); }
+}
+addSteppers(document);
+// ---- Amp Room Go (no PC): connect button, backups, offline copy ----
+if (window.GO) {
+  released = true;
+  const goConnect = async via => {
+    showErr(); $("goHint").textContent = "Connecting…";
+    try { await api("connect", {via}); released = false; $("goCard").classList.add("hide"); document.documentElement.classList.remove("goidle"); await refresh(true, true); renderGoBk(); }
+    catch (e) { showErr(e); $("goHint").textContent = "Not connected. Amp on? MightyAmp app closed? Then try again."; setConn(false); }
+  };
+  $("goConnect").onclick = () => goConnect("ble");
+  $("goUsb").onclick = () => goConnect("usb");
+  $("connBtn").onclick = async () => {
+    if (released) return goConnect(localStorage.getItem("ampgo.via") || "ble");
+    if (!confirm("Disconnect, so the MightyAmp app can connect?")) return;
+    await api("release", {}); released = true; setConn(false); $("goCard").classList.remove("hide"); document.documentElement.classList.add("goidle");
+  };
+  window.addEventListener("ampgo-lost", () => { released = true; setConn(false); $("goCard").classList.remove("hide"); document.documentElement.classList.add("goidle"); showErr("Connection to the amp lost. Tap Connect."); });
+  function renderGoBk() {
+    const list = AMP_GO.backups(); $("goBkCard").style.display = list.length ? "" : "none";
+    $("goBk").innerHTML = "";
+    list.forEach((b, i) => {
+      const row = document.createElement("div");
+      row.innerHTML = `<span>${b.t.replace("T", " ")} · preset ${b.slot} · ${b.why}</span><button>Load</button>`;
+      row.querySelector("button").onclick = async () => { if (!confirm("Load this backup live (not saved)?")) return; touch(); try { await AMP_GO.loadBackup(i); await refresh(true); } catch (e) { showErr(e); } };
+      $("goBk").appendChild(row);
+    });
+  }
+  renderGoBk(); setConn(false); document.querySelector("header h1").textContent = "Amp Room Go";
+  $("tunerBtn").title = "Uses the phone's microphone";
+  if (!navigator.bluetooth) $("goHint").innerHTML = "This browser has no Bluetooth. On the iPhone open this page in <b>Bluefy</b> (free App Store browser). On a laptop with the USB cable, use the USB button.";
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("go-sw.js").then(() => navigator.serviceWorker.ready)
+      .then(() => { offMsg("✓ Offline copy saved: this page opens without the PC or internet."); })
+      .catch(e => { offMsg("✗ This browser can't keep an offline copy (" + e.message + "): opening the page needs the PC (or laptop) reachable. Once open, it works without them."); });
+  } else offMsg("✗ This browser can't keep an offline copy: opening the page needs the PC (or laptop) reachable. Once open, it works without them.");
+  function offMsg(t) { $("goOffline").textContent = $("goOffline2").textContent = t; }
+} else refresh(true);
+// ---- A/B compare ----
+let cmpOn = false, cmpPoll = null;
+function renderCmp(c) {
+  cmpOn = c.on; $("cmp").classList.toggle("show", c.on);
+  if (!c.on) { clearInterval(cmpPoll); cmpPoll = null; return; }
+  const aName = c.a_sound ? `A · ${c.a_sound}` : c.a_slot && c.a_slot !== c.slot ? `A · preset ${c.a_slot} (${CNAMES[c.a_slot-1]})` : "A · saved preset";
+  $("cmpWho").textContent = c.playing === "A" ? aName : "B · edited";
+  $("cmpWho").className = c.playing;
+  $("cmpSub").textContent = `Preset ${c.slot} · ` + (c.mode === "auto" ? `switching in ${Math.ceil(c.next_in)} s` : "holding");
+  $("cmpBar").style.width = c.mode === "auto" ? (100 * (1 - c.next_in / c.interval)) + "%" : "0%";
+  $("cmpA").className = c.mode === "hold" && c.playing === "A" ? "sel" : "";
+  $("cmpB").className = c.mode === "hold" && c.playing === "B" ? "sel" : "";
+  $("cmpAuto").className = c.mode === "auto" ? "sel" : "";
+}
+async function cmpApi(body) { try { renderCmp(await api("compare", body)); showErr(); if (!cmpPoll && cmpOn) cmpPoll = setInterval(async () => { try { renderCmp(await api("compare")); } catch (e) {} }, 250); } catch (e) { showErr(e); } }
+$("cmpBtn").onclick = () => cmpApi({op: "start", interval: +$("cmpInt").value, a_slot: +$("cmpWith").value || null});
+$("cmpA").onclick = () => cmpApi({op: "hold", which: "A"});
+$("cmpB").onclick = () => cmpApi({op: "hold", which: "B"});
+$("cmpAuto").onclick = () => cmpApi({op: "auto", interval: +$("cmpInt").value});
+$("cmpInt").onchange = () => cmpApi({op: "auto", interval: +$("cmpInt").value});
+$("cmpKeepB").onclick = async () => { await cmpApi({op: "stop", keep: "B"}); refresh(true); };
+$("cmpKeepA").onclick = async () => { await cmpApi({op: "stop", keep: "A"}); refresh(true); };
+if (!window.GO) api("compare").then(c => { renderCmp(c); if (c.on && !cmpPoll) cmpPoll = setInterval(async () => renderCmp(await api("compare")), 250); }).catch(() => {});
+
+// ---- PC playing mode: cab Level + boost on every preset, live only ----
+const dB = v => { const x = v/100*24-12; return (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(1) + " dB"; };
+function renderPc(pc) {
+  if (!pc) return;
+  $("pcOn").checked = pc.on; $("pcCard").classList.toggle("off", !pc.on);
+  if (document.activeElement !== $("pcBoost") && Date.now() >= busyUntil) $("pcBoost").value = pc.boost_db;
+  $("pcBoost").closest(".knob").querySelector("output").textContent = "+" + $("pcBoost").value + " dB";
+  $("pcOut").innerHTML = pc.on && pc.value != null
+    ? `Cab level: preset <b>${dB(pc.base)}</b> → playing <b>${dB(pc.value)}</b>` + (pc.value === 100 && pc.value - pc.base < Math.round(pc.boost_db/0.24) ? " (amp maximum)" : "")
+    : "Raises the Cab Level of whichever preset you pick, live. The presets themselves stay as saved; off puts them back.";
+}
+$("pcOn").onchange = async e => { touch(); try { renderPc(await api("pcmode", {on: e.target.checked})); await refresh(true); } catch (err) { showErr(err); } };
+let pcTimer = null;
+$("pcBoost").oninput = e => {
+  touch(); e.target.closest(".knob").querySelector("output").textContent = "+" + e.target.value + " dB";
+  clearTimeout(pcTimer); pcTimer = setTimeout(async () => { try { renderPc(await api("pcmode", {boost_db: +e.target.value})); } catch (err) { showErr(err); } }, 150);
+};
+
+// ---- Same volume on all presets: the Volume slider sets every preset (saved into each) ----
+function renderSv(sv) {
+  if (!sv) return;
+  $("svOn").checked = sv.on; $("svCard").classList.toggle("off", !sv.on);
+  $("svOut").innerHTML = !sv.on
+    ? "Off: each preset keeps its own volume. On: the Volume slider above sets one volume for all 7 presets, saved into each, so it stays after switching presets and after the amp is off. Balance presets with their Cab Level."
+    : (sv.busy ? "Writing the volume into all 7 presets… (the amp steps through them for a few seconds)"
+       : sv.pending ? `Volume <b>${dB(sv.value)}</b>: saving it into all presets in a moment…`
+       : `All presets play at <b>${dB(sv.value)}</b>. ${sv.msg || ""}`)
+      + "<br>Balance presets with their Cab Level, ideally at 0 dB or below (PC playing mode adds its boost on top).";
+}
+$("svOn").onchange = async e => {
+  touch(15000); $("svOut").textContent = e.target.checked ? "Writing the volume into all 7 presets… (a few seconds)" : "";
+  try { renderSv(await api("sharedvol", {on: e.target.checked})); busyUntil = 0; await refresh(true, true); }
+  catch (err) { showErr(err); busyUntil = 0; }
+};
+
+// ---- PC headphones ----
+let monTimer = {};
+function renderMon(m) {
+  $("monOn").checked = m.on;
+  $("monOut").textContent = m.usb ? ("Output: " + m.output + (m.want && !m.on ? " (not running)" : "")) : "Needs the USB cable.";
+  if (Date.now() >= busyUntil) {
+    $("monGuitar").value = m.guitar; $("monGuitar").closest('.knob').querySelector('output').textContent = m.guitar + "%";
+    if (m.headset != null) { $("monHeadset").value = m.headset; $("monHeadset").closest('.knob').querySelector('output').textContent = m.headset + "%"; }
+  }
+}
+async function monApi(body) { try { renderMon(await api("monitor", body)); showErr(); } catch (e) { showErr(e); } }
+$("monOn").onchange = e => monApi({on: e.target.checked});
+for (const [id, k] of [["monGuitar","guitar"],["monHeadset","headset"]]) {
+  $(id).oninput = e => {
+    touch(); e.target.closest('.knob').querySelector('output').textContent = e.target.value + "%";
+    clearTimeout(monTimer[k]); monTimer[k] = setTimeout(() => monApi({[k]: +e.target.value}), 80);
+  };
+}
+async function monRefresh() { try { renderMon(await api("monitor")); } catch (e) {} }
+if (!window.GO) { monRefresh(); setInterval(() => { if (!document.hidden) monRefresh(); }, 5000); }
+
+// ---- Mic + Guitar ----
+let mixTimer = {};
+function renderMix(m) {
+  $("mixOn").checked = m.on; $("mixNora").checked = m.nora; $("mixNora").disabled = !m.on || !m.nora_running;
+  if (Date.now() >= busyUntil) for (const [id, k] of [["mixGuitar","guitar"],["mixMic","mic"]]) { $(id).value = m[k]; $(id).closest('.knob').querySelector('output').textContent = m[k] + "%"; }
+}
+async function mixApi(body) { try { renderMix(await api("micmix", body)); showErr(); } catch (e) { showErr(e); } }
+$("mixOn").onchange = e => mixApi({on: e.target.checked});
+$("mixNora").onchange = e => mixApi({nora: e.target.checked});
+for (const [id, k] of [["mixGuitar","guitar"],["mixMic","mic"]]) {
+  $(id).oninput = e => { touch(); e.target.closest('.knob').querySelector('output').textContent = e.target.value + "%";
+    clearTimeout(mixTimer[k]); mixTimer[k] = setTimeout(() => mixApi({[k]: +e.target.value}), 80); };
+}
+async function mixRefresh() { try { renderMix(await api("micmix")); } catch (e) {} }
+if (!window.GO) { mixRefresh(); setInterval(() => { if (!document.hidden) mixRefresh(); }, 5000); }
+
+// ---- tuner ----
+let tunerOn = false;
+const meter = document.querySelector(".meter");
+for (const c of [-50,-25,0,25,50]) { const t = document.createElement("div"); t.className = "tick"; t.style.left = `calc(${50 + c}% - 1px)`; meter.appendChild(t); }
+async function tunerLoop() {
+  if (!tunerOn) return;
+  try {
+    const r = await api("tuner");
+    if (r.error) { $("tNote").textContent = "–"; $("tOct").textContent = ""; $("tHint").textContent = r.error; }
+    else if (!r.signal) { $("tOct").textContent = "play one string"; $("tHint").textContent = ""; $("tNeedle").style.left = "50%"; $("tNeedle").className = ""; $("tCents").textContent = ""; }
+    else {
+      const sharp = r.note.includes("#");
+      $("tNote").innerHTML = r.note[0] + (sharp ? "<sup>♯</sup>" : "");
+      $("tOct").textContent = "octave " + r.octave;
+      const c = Math.max(-50, Math.min(50, r.cents));
+      $("tNeedle").style.left = (50 + c) + "%";
+      $("tNeedle").className = Math.abs(r.cents) <= 5 ? "ok" : "";
+      $("tCents").textContent = (r.cents > 0 ? "+" : "") + r.cents.toFixed(0) + " cents";
+      $("tFreq").textContent = r.freq.toFixed(1) + " Hz";
+      const idx = ["6 (low E)","5 (A)","4 (D)","3 (G)","2 (B)","1 (high E)"].indexOf(r.string);
+      [...$("tStrings").children].forEach((el, i) => el.className = i === idx ? "on" : "");
+      if (r.string) {
+        const sc = r.string_cents;
+        $("tHint").textContent = Math.abs(sc) <= 5 ? `String ${r.string}: in tune ✓`
+          : `String ${r.string}: ${Math.abs(sc).toFixed(0)} cents ${sc < 0 ? "flat → tighten (tune up)" : "sharp → loosen (tune down)"}`;
+      } else $("tHint").textContent = "Not near a standard-tuning string";
+    }
+  } catch (e) { $("tHint").textContent = "Tuner offline: " + e.message; }
+  setTimeout(tunerLoop, 120);
+}
+$("tunerBtn").onclick = () => { tunerOn = true; $("tunerView").classList.add("show"); tunerLoop(); };
+$("tunerClose").onclick = () => { tunerOn = false; $("tunerView").classList.remove("show"); };
+setInterval(() => { if (!released && !document.hidden) refresh(); }, 2500);
+</script>
+</body>
+</html>

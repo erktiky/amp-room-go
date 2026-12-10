@@ -1,0 +1,4095 @@
+{
+ "source": "Mightier Amp (MIT) https://github.com/tuntorius/mightier_amp",
+ "data_index": {
+  "Head_iWAH": 0,
+  "Head_iCMP": 1,
+  "Head_iEFX": 2,
+  "Head_iAMP": 3,
+  "Head_iEQ": 4,
+  "Head_iNG": 5,
+  "Head_iMOD": 6,
+  "Head_iDLY": 7,
+  "Head_iRVB": 8,
+  "Head_iCAB": 9,
+  "Head_iSR": 10,
+  "WAH_Count": 11,
+  "WAH_Para1": 12,
+  "WAH_Para2": 13,
+  "CMP_Count": 14,
+  "CMP_Para1": 15,
+  "CMP_Para2": 16,
+  "CMP_Para3": 17,
+  "CMP_Para4": 18,
+  "EFX_Count": 19,
+  "EFX_Para1": 20,
+  "EFX_Para2": 21,
+  "EFX_Para3": 22,
+  "EFX_Para4": 23,
+  "EFX_Para5": 24,
+  "EFX_Para6": 25,
+  "AMP_Count": 26,
+  "AMP_Para1": 27,
+  "AMP_Para2": 28,
+  "AMP_Para3": 29,
+  "AMP_Para4": 30,
+  "AMP_Para5": 31,
+  "AMP_Para6": 32,
+  "AMP_Para7": 33,
+  "AMP_Para8": 34,
+  "EQ_Count": 35,
+  "EQ_Para1": 36,
+  "EQ_Para2": 37,
+  "EQ_Para3": 38,
+  "EQ_Para4": 39,
+  "EQ_Para5": 40,
+  "EQ_Para6": 41,
+  "EQ_Para7": 42,
+  "EQ_Para8": 43,
+  "EQ_Para9": 44,
+  "EQ_Para10": 45,
+  "EQ_Para11": 46,
+  "EQ_Para12": 47,
+  "NG_Count": 48,
+  "NG_Para1": 49,
+  "NG_Para2": 50,
+  "NG_Para3": 51,
+  "NG_Para4": 52,
+  "MOD_Count": 53,
+  "MOD_Para1": 54,
+  "MOD_Para2": 55,
+  "MOD_Para3": 56,
+  "MOD_Para4": 57,
+  "MOD_Para5": 58,
+  "MOD_Para6": 59,
+  "DLY_Count": 60,
+  "DLY_Para1": 61,
+  "DLY_Para2": 62,
+  "DLY_Para3": 63,
+  "DLY_Para4": 64,
+  "DLY_Para5": 65,
+  "DLY_Para6": 66,
+  "DLY_Para7": 67,
+  "DLY_Para8": 68,
+  "RVB_Count": 69,
+  "RVB_Para1": 70,
+  "RVB_Para2": 71,
+  "RVB_Para3": 72,
+  "RVB_Para4": 73,
+  "CAB_Count": 74,
+  "CAB_Para1": 75,
+  "CAB_Para2": 76,
+  "CAB_Para3": 77,
+  "CAB_Para4": 78,
+  "CAB_Para5": 79,
+  "CAB_Para6": 80,
+  "SR_Count": 81,
+  "SR_Para1": 82,
+  "SR_Para2": 83,
+  "MASTER": 84,
+  "delay_time_flag": 85,
+  "bpmH": 86,
+  "bpmL": 87,
+  "BITCTRL": 88,
+  "LINK1": 89,
+  "LINK2": 90,
+  "LINK3": 91,
+  "LINK4": 92,
+  "LINK5": 93,
+  "LINK6": 94,
+  "LINK7": 95,
+  "LINK8": 96,
+  "LINK9": 97,
+  "LINK10": 98,
+  "LINK11": 99,
+  "UserName1": 100,
+  "UserName2": 101,
+  "UserName3": 102,
+  "UserName4": 103,
+  "UserName5": 104,
+  "UserName6": 105,
+  "UserName7": 106,
+  "UserName8": 107,
+  "UserName9": 108,
+  "UserName10": 109,
+  "UserName11": 110,
+  "UserName12": 111,
+  "UserName13": 112,
+  "UserName14": 113,
+  "UserName15": 114,
+  "UserName16": 115,
+  "swsel1": 116,
+  "swsel2": 117,
+  "swsel3": 118,
+  "pdsel1": 119,
+  "pdsel2": 120,
+  "version": 121,
+  "scene1": 122,
+  "scene2": 123,
+  "scene3": 124
+ },
+ "cc": {
+  "CC_Unknown": 0,
+  "Head_iWAH": 0,
+  "Head_iCMP": 1,
+  "Head_iEFX": 2,
+  "Head_iAMP": 3,
+  "Head_iEQ": 4,
+  "Head_iNG": 5,
+  "Head_iMOD": 6,
+  "Head_iDLY": 7,
+  "Head_iRVB": 8,
+  "Head_iCAB": 9,
+  "Head_iSR": 10,
+  "TUNER_State": 11,
+  "TUNER_Note": 12,
+  "CMP_Para1": 13,
+  "CMP_Para2": 14,
+  "CMP_Para3": 15,
+  "CMP_Para4": 16,
+  "EFX_Para1": 17,
+  "EFX_Para2": 18,
+  "EFX_Para3": 19,
+  "EFX_Para4": 20,
+  "EFX_Para5": 21,
+  "EFX_Para6": 22,
+  "AMP_Para1": 23,
+  "AMP_Para2": 24,
+  "AMP_Para3": 25,
+  "AMP_Para4": 26,
+  "AMP_Para5": 27,
+  "AMP_Para6": 28,
+  "AMP_Para7": 29,
+  "AMP_Para8": 30,
+  "EQ_Para1": 31,
+  "EQ_Para2": 32,
+  "EQ_Para3": 33,
+  "EQ_Para4": 34,
+  "EQ_Para5": 35,
+  "EQ_Para6": 36,
+  "EQ_Para7": 37,
+  "EQ_Para8": 38,
+  "EQ_Para9": 39,
+  "EQ_Para10": 40,
+  "EQ_Para11": 41,
+  "EQ_Para12": 42,
+  "NG_Para1": 43,
+  "NG_Para2": 44,
+  "NG_Para3": 45,
+  "NG_Para4": 46,
+  "MOD_Para1": 47,
+  "MOD_Para2": 48,
+  "MOD_Para3": 49,
+  "MOD_Para4": 50,
+  "MOD_Para5": 51,
+  "MOD_Para6": 52,
+  "DLY_Para1": 53,
+  "DLY_Para2": 54,
+  "DLY_Para3": 55,
+  "DLY_Para4": 56,
+  "DLY_Para5": 57,
+  "DLY_Para6": 58,
+  "DLY_Para7": 59,
+  "DLY_Para8": 60,
+  "RVB_Para1": 61,
+  "RVB_Para2": 62,
+  "RVB_Para3": 63,
+  "RVB_Para4": 64,
+  "CAB_Para1": 65,
+  "CAB_Para2": 66,
+  "CAB_Para3": 67,
+  "CAB_Para4": 68,
+  "CAB_Para5": 69,
+  "CAB_Para6": 70,
+  "TUNER_Number": 71,
+  "TUNER_Cent": 72,
+  "MASTER": 73,
+  "MSELECT": 74,
+  "PEDAL": 75,
+  "SCENE": 76,
+  "DRUMENABLE": 77,
+  "DRUMTYPE": 78,
+  "DRUMLEVEL": 79,
+  "LOOPLEVEL": 80,
+  "LOOPSTATE": 81,
+  "AUXEQENABLE": 82,
+  "PRESETRANGE": 83,
+  "MICVOLUME": 84,
+  "MICMUTE": 85,
+  "USBROUNT_1": 86,
+  "USBROUNT_2": 87,
+  "USBROUNT_3": 88,
+  "USBROUNT_4": 89,
+  "AUX_MUTE": 90,
+  "AUX_PHASE": 91,
+  "AUX_BAND_1": 92,
+  "AUX_BAND_2": 93,
+  "AUX_BAND_3": 94,
+  "AUX_BAND_4": 95,
+  "AUX_BAND_5": 96,
+  "AUX_BAND_6": 97,
+  "AUX_BAND_7": 98,
+  "AUX_BAND_8": 99,
+  "AUX_BAND_9": 100,
+  "AUX_BAND_10": 101,
+  "AUX_BAND_11": 102,
+  "AUX_BAND_12": 103,
+  "DRUM_BASS": 104,
+  "DRUM_MIDDLE": 105,
+  "DRUM_TREBLE": 106,
+  "LOOP_ARNR": 107,
+  "NR_ENABLE": 108,
+  "NR_SENS": 109,
+  "NR_DECAY": 110,
+  "SPK_EQ_GROUP": 111,
+  "SPK_EQ_VOL": 112,
+  "SPK_EQ_1": 113,
+  "SPK_EQ_2": 114,
+  "SPK_EQ_3": 115,
+  "SPK_EQ_4": 116,
+  "SPK_EQ_5": 117,
+  "SPK_EQ_6": 118,
+  "SPK_EQ_7": 119,
+  "SPK_EQ_8": 120,
+  "SPK_EQ_9": 121,
+  "SPK_EQ_10": 122,
+  "SPK_EQ_11": 123,
+  "AUX_SAVE": 125,
+  "TunerLiteMK2_State": 112,
+  "TunerLiteMK2_Note": 113,
+  "TunerLiteMK2_Number": 114,
+  "TunerLiteMK2_Cent": 115
+ },
+ "slots": {
+  "gate": {
+   "head": "Head_iNG",
+   "head_data": 5,
+   "head_cc": 5,
+   "items": [
+    {
+     "cls": "NoiseGatePro",
+     "nux": 1,
+     "name": "Noise Gate",
+     "category": null,
+     "params": [
+      {
+       "name": "Sensitivity",
+       "key": "NG_Para1",
+       "data": 49,
+       "cc": 43,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Decay",
+       "key": "NG_Para2",
+       "data": 50,
+       "cc": 44,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    }
+   ]
+  },
+  "efx": {
+   "head": "Head_iEFX",
+   "head_data": 2,
+   "head_cc": 2,
+   "items": [
+    {
+     "cls": "DistortionPlus",
+     "nux": 1,
+     "name": "Distortion+",
+     "category": null,
+     "params": [
+      {
+       "name": "Output",
+       "key": "EFX_Para1",
+       "data": 20,
+       "cc": 17,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Sensitivity",
+       "key": "EFX_Para2",
+       "data": 21,
+       "cc": 18,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "RCBoost",
+     "nux": 2,
+     "name": "RC Boost",
+     "category": null,
+     "params": [
+      {
+       "name": "Volume",
+       "key": "EFX_Para2",
+       "data": 21,
+       "cc": 18,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Gain",
+       "key": "EFX_Para1",
+       "data": 20,
+       "cc": 17,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Bass",
+       "key": "EFX_Para3",
+       "data": 22,
+       "cc": 19,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Treble",
+       "key": "EFX_Para4",
+       "data": 23,
+       "cc": 20,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "ACBoost",
+     "nux": 3,
+     "name": "AC Boost",
+     "category": null,
+     "params": [
+      {
+       "name": "Volume",
+       "key": "EFX_Para2",
+       "data": 21,
+       "cc": 18,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Gain",
+       "key": "EFX_Para1",
+       "data": 20,
+       "cc": 17,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Bass",
+       "key": "EFX_Para3",
+       "data": 22,
+       "cc": 19,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Treble",
+       "key": "EFX_Para4",
+       "data": 23,
+       "cc": 20,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "DistOne",
+     "nux": 4,
+     "name": "Dist One",
+     "category": null,
+     "params": [
+      {
+       "name": "Level",
+       "key": "EFX_Para1",
+       "data": 20,
+       "cc": 17,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Drive",
+       "key": "EFX_Para3",
+       "data": 22,
+       "cc": 19,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Tone",
+       "key": "EFX_Para2",
+       "data": 21,
+       "cc": 18,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "TSDrive",
+     "nux": 5,
+     "name": "T Screamer",
+     "category": null,
+     "params": [
+      {
+       "name": "Level",
+       "key": "EFX_Para3",
+       "data": 22,
+       "cc": 19,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Drive",
+       "key": "EFX_Para1",
+       "data": 20,
+       "cc": 17,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Tone",
+       "key": "EFX_Para2",
+       "data": 21,
+       "cc": 18,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "BluesDrive",
+     "nux": 6,
+     "name": "Blues Drive",
+     "category": null,
+     "params": [
+      {
+       "name": "Level",
+       "key": "EFX_Para1",
+       "data": 20,
+       "cc": 17,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Gain",
+       "key": "EFX_Para3",
+       "data": 22,
+       "cc": 19,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Tone",
+       "key": "EFX_Para2",
+       "data": 21,
+       "cc": 18,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "MorningDrive",
+     "nux": 7,
+     "name": "Morning Drive",
+     "category": null,
+     "params": [
+      {
+       "name": "Volume",
+       "key": "EFX_Para1",
+       "data": 20,
+       "cc": 17,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Drive",
+       "key": "EFX_Para2",
+       "data": 21,
+       "cc": 18,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Tone",
+       "key": "EFX_Para3",
+       "data": 22,
+       "cc": 19,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "EatDist",
+     "nux": 8,
+     "name": "Eat Dist",
+     "category": null,
+     "params": [
+      {
+       "name": "Volume",
+       "key": "EFX_Para3",
+       "data": 22,
+       "cc": 19,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Distortion",
+       "key": "EFX_Para1",
+       "data": 20,
+       "cc": 17,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Filter",
+       "key": "EFX_Para2",
+       "data": 21,
+       "cc": 18,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "RedDirt",
+     "nux": 9,
+     "name": "Red Dirt",
+     "category": null,
+     "params": [
+      {
+       "name": "Level",
+       "key": "EFX_Para3",
+       "data": 22,
+       "cc": 19,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Drive",
+       "key": "EFX_Para1",
+       "data": 20,
+       "cc": 17,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Tone",
+       "key": "EFX_Para2",
+       "data": 21,
+       "cc": 18,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "Crunch",
+     "nux": 10,
+     "name": "Crunch",
+     "category": null,
+     "params": [
+      {
+       "name": "Volume",
+       "key": "EFX_Para1",
+       "data": 20,
+       "cc": 17,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Gain",
+       "key": "EFX_Para3",
+       "data": 22,
+       "cc": 19,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Tone",
+       "key": "EFX_Para2",
+       "data": 21,
+       "cc": 18,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "MuffFuzz",
+     "nux": 11,
+     "name": "Muff Fuzz",
+     "category": null,
+     "params": [
+      {
+       "name": "Volume",
+       "key": "EFX_Para1",
+       "data": 20,
+       "cc": 17,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Sustain",
+       "key": "EFX_Para3",
+       "data": 22,
+       "cc": 19,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Tone",
+       "key": "EFX_Para2",
+       "data": 21,
+       "cc": 18,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "Katana",
+     "nux": 12,
+     "name": "Katana",
+     "category": null,
+     "params": [
+      {
+       "name": "Volume",
+       "key": "EFX_Para2",
+       "data": 21,
+       "cc": 18,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Boost",
+       "key": "EFX_Para1",
+       "data": 20,
+       "cc": 17,
+       "fmt": "boostModePro"
+      }
+     ]
+    },
+    {
+     "cls": "STSinger",
+     "nux": 13,
+     "name": "ST Singer",
+     "category": null,
+     "params": [
+      {
+       "name": "Volume",
+       "key": "EFX_Para1",
+       "data": 20,
+       "cc": 17,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Gain",
+       "key": "EFX_Para2",
+       "data": 21,
+       "cc": 18,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Filter",
+       "key": "EFX_Para3",
+       "data": 22,
+       "cc": 19,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "RoseCompLiteMk2",
+     "nux": 14,
+     "name": "Rose Comp",
+     "category": null,
+     "params": [
+      {
+       "name": "Sustain",
+       "key": "EFX_Para1",
+       "data": 20,
+       "cc": 17,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Level",
+       "key": "EFX_Para2",
+       "data": 21,
+       "cc": 18,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "KCompLiteMk2",
+     "nux": 15,
+     "name": "K Comp",
+     "category": null,
+     "params": [
+      {
+       "name": "Sustain",
+       "key": "CMP_Para1",
+       "data": 15,
+       "cc": 13,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Level",
+       "key": "CMP_Para2",
+       "data": 16,
+       "cc": 14,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Clipping",
+       "key": "EFX_Para3",
+       "data": 22,
+       "cc": 19,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "TouchWahLiteMk2",
+     "nux": 16,
+     "name": "Touch Wah",
+     "category": null,
+     "params": []
+    },
+    {
+     "cls": "TremoloEFXLiteMk2",
+     "nux": 17,
+     "name": "Tremolo",
+     "category": null,
+     "params": [
+      {
+       "name": "Rate",
+       "key": "EFX_Para1",
+       "data": 20,
+       "cc": 17,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Depth",
+       "key": "EFX_Para2",
+       "data": 21,
+       "cc": 18,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "VibeEFXLiteMk2",
+     "nux": 18,
+     "name": "U-Vibe",
+     "category": null,
+     "params": [
+      {
+       "name": "Rate",
+       "key": "EFX_Para1",
+       "data": 20,
+       "cc": 17,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Depth",
+       "key": "EFX_Para2",
+       "data": 21,
+       "cc": 18,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Mode",
+       "key": "EFX_Para3",
+       "data": 22,
+       "cc": 19,
+       "fmt": "vibeModePro"
+      }
+     ]
+    },
+    {
+     "cls": "PH100LiteMk2",
+     "nux": 19,
+     "name": "PH 100",
+     "category": null,
+     "params": [
+      {
+       "name": "Intensity",
+       "key": "EFX_Para1",
+       "data": 20,
+       "cc": 17,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Rate",
+       "key": "EFX_Para2",
+       "data": 21,
+       "cc": 18,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    }
+   ]
+  },
+  "amp": {
+   "head": "Head_iAMP",
+   "head_data": 3,
+   "head_cc": 3,
+   "items": [
+    {
+     "cls": "JazzClean",
+     "nux": 1,
+     "name": "Jazz Clean",
+     "category": "Guitar",
+     "params": [
+      {
+       "name": "Gain",
+       "key": "AMP_Para1",
+       "data": 27,
+       "cc": 23,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Master",
+       "key": "AMP_Para2",
+       "data": 28,
+       "cc": 24,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Bass",
+       "key": "AMP_Para3",
+       "data": 29,
+       "cc": 25,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Middle",
+       "key": "AMP_Para4",
+       "data": 30,
+       "cc": 26,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Treble",
+       "key": "AMP_Para5",
+       "data": 31,
+       "cc": 27,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Bright",
+       "key": "AMP_Para6",
+       "data": 32,
+       "cc": 28,
+       "fmt": "brightModePro"
+      }
+     ]
+    },
+    {
+     "cls": "DeluxeRvb",
+     "nux": 2,
+     "name": "Deluxe Rvb",
+     "category": "Guitar",
+     "params": [
+      {
+       "name": "Gain",
+       "key": "AMP_Para1",
+       "data": 27,
+       "cc": 23,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Master",
+       "key": "AMP_Para2",
+       "data": 28,
+       "cc": 24,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Bass",
+       "key": "AMP_Para3",
+       "data": 29,
+       "cc": 25,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Middle",
+       "key": "AMP_Para4",
+       "data": 30,
+       "cc": 26,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Treble",
+       "key": "AMP_Para5",
+       "data": 31,
+       "cc": 27,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "BassMate",
+     "nux": 3,
+     "name": "Bass Mate",
+     "category": "Bass",
+     "params": [
+      {
+       "name": "Gain",
+       "key": "AMP_Para1",
+       "data": 27,
+       "cc": 23,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Master",
+       "key": "AMP_Para2",
+       "data": 28,
+       "cc": 24,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Bass",
+       "key": "AMP_Para3",
+       "data": 29,
+       "cc": 25,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Middle",
+       "key": "AMP_Para4",
+       "data": 30,
+       "cc": 26,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Treble",
+       "key": "AMP_Para5",
+       "data": 31,
+       "cc": 27,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Presence",
+       "key": "AMP_Para6",
+       "data": 32,
+       "cc": 28,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "Tweedy",
+     "nux": 4,
+     "name": "Tweedy",
+     "category": "Guitar",
+     "params": [
+      {
+       "name": "Gain",
+       "key": "AMP_Para1",
+       "data": 27,
+       "cc": 23,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Master",
+       "key": "AMP_Para2",
+       "data": 28,
+       "cc": 24,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Tone",
+       "key": "AMP_Para6",
+       "data": 32,
+       "cc": 28,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "TwinRvb",
+     "nux": 5,
+     "name": "Twin Reverb",
+     "category": "Guitar",
+     "params": [
+      {
+       "name": "Gain",
+       "key": "AMP_Para1",
+       "data": 27,
+       "cc": 23,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Master",
+       "key": "AMP_Para2",
+       "data": 28,
+       "cc": 24,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Bass",
+       "key": "AMP_Para3",
+       "data": 29,
+       "cc": 25,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Middle",
+       "key": "AMP_Para4",
+       "data": 30,
+       "cc": 26,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Treble",
+       "key": "AMP_Para5",
+       "data": 31,
+       "cc": 27,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Bright",
+       "key": "AMP_Para6",
+       "data": 32,
+       "cc": 28,
+       "fmt": "brightModePro"
+      }
+     ]
+    },
+    {
+     "cls": "HiWire",
+     "nux": 6,
+     "name": "Hiwire",
+     "category": "Guitar",
+     "params": [
+      {
+       "name": "Gain",
+       "key": "AMP_Para1",
+       "data": 27,
+       "cc": 23,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Master",
+       "key": "AMP_Para2",
+       "data": 28,
+       "cc": 24,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Bass",
+       "key": "AMP_Para3",
+       "data": 29,
+       "cc": 25,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Middle",
+       "key": "AMP_Para4",
+       "data": 30,
+       "cc": 26,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Treble",
+       "key": "AMP_Para5",
+       "data": 31,
+       "cc": 27,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Presence",
+       "key": "AMP_Para6",
+       "data": 32,
+       "cc": 28,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "CaliCrunch",
+     "nux": 7,
+     "name": "Cali Crunch",
+     "category": "Guitar",
+     "params": [
+      {
+       "name": "Gain",
+       "key": "AMP_Para1",
+       "data": 27,
+       "cc": 23,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Master",
+       "key": "AMP_Para2",
+       "data": 28,
+       "cc": 24,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Bass",
+       "key": "AMP_Para3",
+       "data": 29,
+       "cc": 25,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Middle",
+       "key": "AMP_Para4",
+       "data": 30,
+       "cc": 26,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Treble",
+       "key": "AMP_Para5",
+       "data": 31,
+       "cc": 27,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Presence",
+       "key": "AMP_Para6",
+       "data": 32,
+       "cc": 28,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "ClassA15",
+     "nux": 8,
+     "name": "Class A15",
+     "category": "Guitar",
+     "params": [
+      {
+       "name": "Gain",
+       "key": "AMP_Para1",
+       "data": 27,
+       "cc": 23,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Master",
+       "key": "AMP_Para2",
+       "data": 28,
+       "cc": 24,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Bass",
+       "key": "AMP_Para3",
+       "data": 29,
+       "cc": 25,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Treble",
+       "key": "AMP_Para5",
+       "data": 31,
+       "cc": 27,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Cut",
+       "key": "AMP_Para6",
+       "data": 32,
+       "cc": 28,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "ClassA30",
+     "nux": 9,
+     "name": "Class A30",
+     "category": "Guitar",
+     "params": [
+      {
+       "name": "Gain",
+       "key": "AMP_Para1",
+       "data": 27,
+       "cc": 23,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Master",
+       "key": "AMP_Para2",
+       "data": 28,
+       "cc": 24,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Bass",
+       "key": "AMP_Para3",
+       "data": 29,
+       "cc": 25,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Treble",
+       "key": "AMP_Para5",
+       "data": 31,
+       "cc": 27,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Cut",
+       "key": "AMP_Para6",
+       "data": 32,
+       "cc": 28,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "Plexi100",
+     "nux": 10,
+     "name": "Plexi 100",
+     "category": "Guitar",
+     "params": [
+      {
+       "name": "Gain",
+       "key": "AMP_Para1",
+       "data": 27,
+       "cc": 23,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Master",
+       "key": "AMP_Para2",
+       "data": 28,
+       "cc": 24,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Bass",
+       "key": "AMP_Para3",
+       "data": 29,
+       "cc": 25,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Middle",
+       "key": "AMP_Para4",
+       "data": 30,
+       "cc": 26,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Treble",
+       "key": "AMP_Para5",
+       "data": 31,
+       "cc": 27,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Presence",
+       "key": "AMP_Para6",
+       "data": 32,
+       "cc": 28,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "Plexi45",
+     "nux": 11,
+     "name": "Plexi 45",
+     "category": "Guitar",
+     "params": [
+      {
+       "name": "Gain",
+       "key": "AMP_Para1",
+       "data": 27,
+       "cc": 23,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Master",
+       "key": "AMP_Para2",
+       "data": 28,
+       "cc": 24,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Bass",
+       "key": "AMP_Para3",
+       "data": 29,
+       "cc": 25,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Middle",
+       "key": "AMP_Para4",
+       "data": 30,
+       "cc": 26,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Treble",
+       "key": "AMP_Para5",
+       "data": 31,
+       "cc": 27,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Presence",
+       "key": "AMP_Para6",
+       "data": 32,
+       "cc": 28,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "Brit800",
+     "nux": 12,
+     "name": "Brit 800",
+     "category": "Guitar",
+     "params": [
+      {
+       "name": "Gain",
+       "key": "AMP_Para1",
+       "data": 27,
+       "cc": 23,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Master",
+       "key": "AMP_Para2",
+       "data": 28,
+       "cc": 24,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Bass",
+       "key": "AMP_Para3",
+       "data": 29,
+       "cc": 25,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Middle",
+       "key": "AMP_Para4",
+       "data": 30,
+       "cc": 26,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Treble",
+       "key": "AMP_Para5",
+       "data": 31,
+       "cc": 27,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Presence",
+       "key": "AMP_Para6",
+       "data": 32,
+       "cc": 28,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "Pl1987x50",
+     "nux": 13,
+     "name": "1987x50",
+     "category": "Guitar",
+     "params": [
+      {
+       "name": "Gain",
+       "key": "AMP_Para1",
+       "data": 27,
+       "cc": 23,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Master",
+       "key": "AMP_Para2",
+       "data": 28,
+       "cc": 24,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Bass",
+       "key": "AMP_Para3",
+       "data": 29,
+       "cc": 25,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Middle",
+       "key": "AMP_Para4",
+       "data": 30,
+       "cc": 26,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Treble",
+       "key": "AMP_Para5",
+       "data": 31,
+       "cc": 27,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Presence",
+       "key": "AMP_Para6",
+       "data": 32,
+       "cc": 28,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "Slo100",
+     "nux": 14,
+     "name": "Slo 100",
+     "category": "Guitar",
+     "params": [
+      {
+       "name": "Gain",
+       "key": "AMP_Para1",
+       "data": 27,
+       "cc": 23,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Master",
+       "key": "AMP_Para2",
+       "data": 28,
+       "cc": 24,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Bass",
+       "key": "AMP_Para3",
+       "data": 29,
+       "cc": 25,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Middle",
+       "key": "AMP_Para4",
+       "data": 30,
+       "cc": 26,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Treble",
+       "key": "AMP_Para5",
+       "data": 31,
+       "cc": 27,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Presence",
+       "key": "AMP_Para6",
+       "data": 32,
+       "cc": 28,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "FiremanHBE",
+     "nux": 15,
+     "name": "Fireman HBE",
+     "category": "Guitar",
+     "params": [
+      {
+       "name": "Gain",
+       "key": "AMP_Para1",
+       "data": 27,
+       "cc": 23,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Master",
+       "key": "AMP_Para2",
+       "data": 28,
+       "cc": 24,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Bass",
+       "key": "AMP_Para3",
+       "data": 29,
+       "cc": 25,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Middle",
+       "key": "AMP_Para4",
+       "data": 30,
+       "cc": 26,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Treble",
+       "key": "AMP_Para5",
+       "data": 31,
+       "cc": 27,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Presence",
+       "key": "AMP_Para6",
+       "data": 32,
+       "cc": 28,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "DualRect",
+     "nux": 16,
+     "name": "Dual Rect",
+     "category": "Guitar",
+     "params": [
+      {
+       "name": "Gain",
+       "key": "AMP_Para1",
+       "data": 27,
+       "cc": 23,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Master",
+       "key": "AMP_Para2",
+       "data": 28,
+       "cc": 24,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Bass",
+       "key": "AMP_Para3",
+       "data": 29,
+       "cc": 25,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Middle",
+       "key": "AMP_Para4",
+       "data": 30,
+       "cc": 26,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Treble",
+       "key": "AMP_Para5",
+       "data": 31,
+       "cc": 27,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Presence",
+       "key": "AMP_Para6",
+       "data": 32,
+       "cc": 28,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "DIEVH4",
+     "nux": 17,
+     "name": "DIE VH4",
+     "category": "Guitar",
+     "params": [
+      {
+       "name": "Gain",
+       "key": "AMP_Para1",
+       "data": 27,
+       "cc": 23,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Master",
+       "key": "AMP_Para2",
+       "data": 28,
+       "cc": 24,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Bass",
+       "key": "AMP_Para3",
+       "data": 29,
+       "cc": 25,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Middle",
+       "key": "AMP_Para4",
+       "data": 30,
+       "cc": 26,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Treble",
+       "key": "AMP_Para5",
+       "data": 31,
+       "cc": 27,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Presence",
+       "key": "AMP_Para6",
+       "data": 32,
+       "cc": 28,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "VibroKing",
+     "nux": 18,
+     "name": "Vibro King",
+     "category": "Guitar",
+     "params": [
+      {
+       "name": "Gain",
+       "key": "AMP_Para1",
+       "data": 27,
+       "cc": 23,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Master",
+       "key": "AMP_Para2",
+       "data": 28,
+       "cc": 24,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Bass",
+       "key": "AMP_Para3",
+       "data": 29,
+       "cc": 25,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Middle",
+       "key": "AMP_Para4",
+       "data": 30,
+       "cc": 26,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Treble",
+       "key": "AMP_Para5",
+       "data": 31,
+       "cc": 27,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Bright",
+       "key": "AMP_Para6",
+       "data": 32,
+       "cc": 28,
+       "fmt": "brightModePro"
+      }
+     ]
+    },
+    {
+     "cls": "Budda",
+     "nux": 19,
+     "name": "Budda",
+     "category": "Guitar",
+     "params": [
+      {
+       "name": "Gain",
+       "key": "AMP_Para1",
+       "data": 27,
+       "cc": 23,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Master",
+       "key": "AMP_Para2",
+       "data": 28,
+       "cc": 24,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Bass",
+       "key": "AMP_Para3",
+       "data": 29,
+       "cc": 25,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Middle",
+       "key": "AMP_Para4",
+       "data": 30,
+       "cc": 26,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Treble",
+       "key": "AMP_Para5",
+       "data": 31,
+       "cc": 27,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Cut",
+       "key": "AMP_Para6",
+       "data": 32,
+       "cc": 28,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "MrZ38",
+     "nux": 20,
+     "name": "Mr. Z38",
+     "category": "Guitar",
+     "params": [
+      {
+       "name": "Gain",
+       "key": "AMP_Para1",
+       "data": 27,
+       "cc": 23,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Master",
+       "key": "AMP_Para2",
+       "data": 28,
+       "cc": 24,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Bass",
+       "key": "AMP_Para3",
+       "data": 29,
+       "cc": 25,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Middle",
+       "key": "AMP_Para4",
+       "data": 30,
+       "cc": 26,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Treble",
+       "key": "AMP_Para5",
+       "data": 31,
+       "cc": 27,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Cut",
+       "key": "AMP_Para6",
+       "data": 32,
+       "cc": 28,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "SuperRvb",
+     "nux": 21,
+     "name": "Super Rvb",
+     "category": "Guitar",
+     "params": [
+      {
+       "name": "Gain",
+       "key": "AMP_Para1",
+       "data": 27,
+       "cc": 23,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Master",
+       "key": "AMP_Para2",
+       "data": 28,
+       "cc": 24,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Bass",
+       "key": "AMP_Para3",
+       "data": 29,
+       "cc": 25,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Middle",
+       "key": "AMP_Para4",
+       "data": 30,
+       "cc": 26,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Treble",
+       "key": "AMP_Para5",
+       "data": 31,
+       "cc": 27,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Bright",
+       "key": "AMP_Para6",
+       "data": 32,
+       "cc": 28,
+       "fmt": "brightModePro"
+      }
+     ]
+    },
+    {
+     "cls": "BritBlues",
+     "nux": 22,
+     "name": "Brit Blues",
+     "category": "Guitar",
+     "params": [
+      {
+       "name": "Gain",
+       "key": "AMP_Para1",
+       "data": 27,
+       "cc": 23,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Master",
+       "key": "AMP_Para2",
+       "data": 28,
+       "cc": 24,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Bass",
+       "key": "AMP_Para3",
+       "data": 29,
+       "cc": 25,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Middle",
+       "key": "AMP_Para4",
+       "data": 30,
+       "cc": 26,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Treble",
+       "key": "AMP_Para5",
+       "data": 31,
+       "cc": 27,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Presence",
+       "key": "AMP_Para6",
+       "data": 32,
+       "cc": 28,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "MatchD30",
+     "nux": 23,
+     "name": "Match D30",
+     "category": "Guitar",
+     "params": [
+      {
+       "name": "Gain",
+       "key": "AMP_Para1",
+       "data": 27,
+       "cc": 23,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Master",
+       "key": "AMP_Para2",
+       "data": 28,
+       "cc": 24,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Bass",
+       "key": "AMP_Para3",
+       "data": 29,
+       "cc": 25,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Treble",
+       "key": "AMP_Para5",
+       "data": 31,
+       "cc": 27,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Cut",
+       "key": "AMP_Para6",
+       "data": 32,
+       "cc": 28,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "Brit2000",
+     "nux": 24,
+     "name": "Brit 2000",
+     "category": "Guitar",
+     "params": [
+      {
+       "name": "Gain",
+       "key": "AMP_Para1",
+       "data": 27,
+       "cc": 23,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Master",
+       "key": "AMP_Para2",
+       "data": 28,
+       "cc": 24,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Bass",
+       "key": "AMP_Para3",
+       "data": 29,
+       "cc": 25,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Middle",
+       "key": "AMP_Para4",
+       "data": 30,
+       "cc": 26,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Treble",
+       "key": "AMP_Para5",
+       "data": 31,
+       "cc": 27,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Presence",
+       "key": "AMP_Para6",
+       "data": 32,
+       "cc": 28,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "UberHiGain",
+     "nux": 25,
+     "name": "Uber HiGain",
+     "category": "Guitar",
+     "params": [
+      {
+       "name": "Gain",
+       "key": "AMP_Para1",
+       "data": 27,
+       "cc": 23,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Master",
+       "key": "AMP_Para2",
+       "data": 28,
+       "cc": 24,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Bass",
+       "key": "AMP_Para3",
+       "data": 29,
+       "cc": 25,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Middle",
+       "key": "AMP_Para4",
+       "data": 30,
+       "cc": 26,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Treble",
+       "key": "AMP_Para5",
+       "data": 31,
+       "cc": 27,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Presence",
+       "key": "AMP_Para6",
+       "data": 32,
+       "cc": 28,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "AGL",
+     "nux": 26,
+     "name": "AGL",
+     "category": "Bass",
+     "params": [
+      {
+       "name": "Gain",
+       "key": "AMP_Para1",
+       "data": 27,
+       "cc": 23,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Master",
+       "key": "AMP_Para2",
+       "data": 28,
+       "cc": 24,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Bass",
+       "key": "AMP_Para3",
+       "data": 29,
+       "cc": 25,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Mid Freq",
+       "key": "AMP_Para6",
+       "data": 32,
+       "cc": 28,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Middle",
+       "key": "AMP_Para4",
+       "data": 30,
+       "cc": 26,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Treble",
+       "key": "AMP_Para5",
+       "data": 31,
+       "cc": 27,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "MLD",
+     "nux": 27,
+     "name": "MLD",
+     "category": "Bass",
+     "params": [
+      {
+       "name": "Gain",
+       "key": "AMP_Para1",
+       "data": 27,
+       "cc": 23,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Master",
+       "key": "AMP_Para2",
+       "data": 28,
+       "cc": 24,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Bass",
+       "key": "AMP_Para3",
+       "data": 29,
+       "cc": 25,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Mid Freq",
+       "key": "AMP_Para6",
+       "data": 32,
+       "cc": 28,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Middle",
+       "key": "AMP_Para4",
+       "data": 30,
+       "cc": 26,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Treble",
+       "key": "AMP_Para5",
+       "data": 31,
+       "cc": 27,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "OptimaAir",
+     "nux": 28,
+     "name": "Optima Air",
+     "category": "Acoustic",
+     "params": [
+      {
+       "name": "Gain",
+       "key": "AMP_Para1",
+       "data": 27,
+       "cc": 23,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Master",
+       "key": "AMP_Para2",
+       "data": 28,
+       "cc": 24,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Bass",
+       "key": "AMP_Para3",
+       "data": 29,
+       "cc": 25,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Middle",
+       "key": "AMP_Para4",
+       "data": 30,
+       "cc": 26,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Treble",
+       "key": "AMP_Para5",
+       "data": 31,
+       "cc": 27,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "Stageman",
+     "nux": 29,
+     "name": "Stageman",
+     "category": "Acoustic",
+     "params": [
+      {
+       "name": "Gain",
+       "key": "AMP_Para1",
+       "data": 27,
+       "cc": 23,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Master",
+       "key": "AMP_Para2",
+       "data": 28,
+       "cc": 24,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Bass",
+       "key": "AMP_Para3",
+       "data": 29,
+       "cc": 25,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Middle",
+       "key": "AMP_Para4",
+       "data": 30,
+       "cc": 26,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Treble",
+       "key": "AMP_Para5",
+       "data": 31,
+       "cc": 27,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    }
+   ]
+  },
+  "cab": {
+   "head": "Head_iCAB",
+   "head_data": 9,
+   "head_cc": 9,
+   "items": [
+    {
+     "cls": "JZ120Pro",
+     "nux": 1,
+     "name": "JZ120",
+     "category": "Electric IR",
+     "params": [
+      {
+       "name": "Level",
+       "key": "CAB_Para4",
+       "data": 78,
+       "cc": 68,
+       "fmt": "decibelMPPro"
+      },
+      {
+       "name": "Low Cut",
+       "key": "CAB_Para5",
+       "data": 79,
+       "cc": 69,
+       "fmt": "lowFreqFormatter"
+      },
+      {
+       "name": "High Cut",
+       "key": "CAB_Para6",
+       "data": 80,
+       "cc": 70,
+       "fmt": "highFreqFormatter"
+      }
+     ]
+    },
+    {
+     "cls": "DR112Pro",
+     "nux": 2,
+     "name": "DR112",
+     "category": "Electric IR",
+     "params": [
+      {
+       "name": "Level",
+       "key": "CAB_Para4",
+       "data": 78,
+       "cc": 68,
+       "fmt": "decibelMPPro"
+      },
+      {
+       "name": "Low Cut",
+       "key": "CAB_Para5",
+       "data": 79,
+       "cc": 69,
+       "fmt": "lowFreqFormatter"
+      },
+      {
+       "name": "High Cut",
+       "key": "CAB_Para6",
+       "data": 80,
+       "cc": 70,
+       "fmt": "highFreqFormatter"
+      }
+     ]
+    },
+    {
+     "cls": "TR212Pro",
+     "nux": 3,
+     "name": "TR212",
+     "category": "Electric IR",
+     "params": [
+      {
+       "name": "Level",
+       "key": "CAB_Para4",
+       "data": 78,
+       "cc": 68,
+       "fmt": "decibelMPPro"
+      },
+      {
+       "name": "Low Cut",
+       "key": "CAB_Para5",
+       "data": 79,
+       "cc": 69,
+       "fmt": "lowFreqFormatter"
+      },
+      {
+       "name": "High Cut",
+       "key": "CAB_Para6",
+       "data": 80,
+       "cc": 70,
+       "fmt": "highFreqFormatter"
+      }
+     ]
+    },
+    {
+     "cls": "HIWIRE412",
+     "nux": 4,
+     "name": "HIWIRE412",
+     "category": "Electric IR",
+     "params": [
+      {
+       "name": "Level",
+       "key": "CAB_Para4",
+       "data": 78,
+       "cc": 68,
+       "fmt": "decibelMPPro"
+      },
+      {
+       "name": "Low Cut",
+       "key": "CAB_Para5",
+       "data": 79,
+       "cc": 69,
+       "fmt": "lowFreqFormatter"
+      },
+      {
+       "name": "High Cut",
+       "key": "CAB_Para6",
+       "data": 80,
+       "cc": 70,
+       "fmt": "highFreqFormatter"
+      }
+     ]
+    },
+    {
+     "cls": "CALI112",
+     "nux": 5,
+     "name": "CALI 112",
+     "category": "Electric IR",
+     "params": [
+      {
+       "name": "Level",
+       "key": "CAB_Para4",
+       "data": 78,
+       "cc": 68,
+       "fmt": "decibelMPPro"
+      },
+      {
+       "name": "Low Cut",
+       "key": "CAB_Para5",
+       "data": 79,
+       "cc": 69,
+       "fmt": "lowFreqFormatter"
+      },
+      {
+       "name": "High Cut",
+       "key": "CAB_Para6",
+       "data": 80,
+       "cc": 70,
+       "fmt": "highFreqFormatter"
+      }
+     ]
+    },
+    {
+     "cls": "A112",
+     "nux": 6,
+     "name": "A112",
+     "category": "Electric IR",
+     "params": [
+      {
+       "name": "Level",
+       "key": "CAB_Para4",
+       "data": 78,
+       "cc": 68,
+       "fmt": "decibelMPPro"
+      },
+      {
+       "name": "Low Cut",
+       "key": "CAB_Para5",
+       "data": 79,
+       "cc": 69,
+       "fmt": "lowFreqFormatter"
+      },
+      {
+       "name": "High Cut",
+       "key": "CAB_Para6",
+       "data": 80,
+       "cc": 70,
+       "fmt": "highFreqFormatter"
+      }
+     ]
+    },
+    {
+     "cls": "GB412Pro",
+     "nux": 7,
+     "name": "GB412",
+     "category": "Electric IR",
+     "params": [
+      {
+       "name": "Level",
+       "key": "CAB_Para4",
+       "data": 78,
+       "cc": 68,
+       "fmt": "decibelMPPro"
+      },
+      {
+       "name": "Low Cut",
+       "key": "CAB_Para5",
+       "data": 79,
+       "cc": 69,
+       "fmt": "lowFreqFormatter"
+      },
+      {
+       "name": "High Cut",
+       "key": "CAB_Para6",
+       "data": 80,
+       "cc": 70,
+       "fmt": "highFreqFormatter"
+      }
+     ]
+    },
+    {
+     "cls": "M1960AX",
+     "nux": 8,
+     "name": "M1960AX",
+     "category": "Electric IR",
+     "params": [
+      {
+       "name": "Level",
+       "key": "CAB_Para4",
+       "data": 78,
+       "cc": 68,
+       "fmt": "decibelMPPro"
+      },
+      {
+       "name": "Low Cut",
+       "key": "CAB_Para5",
+       "data": 79,
+       "cc": 69,
+       "fmt": "lowFreqFormatter"
+      },
+      {
+       "name": "High Cut",
+       "key": "CAB_Para6",
+       "data": 80,
+       "cc": 70,
+       "fmt": "highFreqFormatter"
+      }
+     ]
+    },
+    {
+     "cls": "M1960AV",
+     "nux": 9,
+     "name": "M1960AV",
+     "category": "Electric IR",
+     "params": [
+      {
+       "name": "Level",
+       "key": "CAB_Para4",
+       "data": 78,
+       "cc": 68,
+       "fmt": "decibelMPPro"
+      },
+      {
+       "name": "Low Cut",
+       "key": "CAB_Para5",
+       "data": 79,
+       "cc": 69,
+       "fmt": "lowFreqFormatter"
+      },
+      {
+       "name": "High Cut",
+       "key": "CAB_Para6",
+       "data": 80,
+       "cc": 70,
+       "fmt": "highFreqFormatter"
+      }
+     ]
+    },
+    {
+     "cls": "M1960TV",
+     "nux": 10,
+     "name": "M1960TV",
+     "category": "Electric IR",
+     "params": [
+      {
+       "name": "Level",
+       "key": "CAB_Para4",
+       "data": 78,
+       "cc": 68,
+       "fmt": "decibelMPPro"
+      },
+      {
+       "name": "Low Cut",
+       "key": "CAB_Para5",
+       "data": 79,
+       "cc": 69,
+       "fmt": "lowFreqFormatter"
+      },
+      {
+       "name": "High Cut",
+       "key": "CAB_Para6",
+       "data": 80,
+       "cc": 70,
+       "fmt": "highFreqFormatter"
+      }
+     ]
+    },
+    {
+     "cls": "SLO412",
+     "nux": 11,
+     "name": "SLO412",
+     "category": "Electric IR",
+     "params": [
+      {
+       "name": "Level",
+       "key": "CAB_Para4",
+       "data": 78,
+       "cc": 68,
+       "fmt": "decibelMPPro"
+      },
+      {
+       "name": "Low Cut",
+       "key": "CAB_Para5",
+       "data": 79,
+       "cc": 69,
+       "fmt": "lowFreqFormatter"
+      },
+      {
+       "name": "High Cut",
+       "key": "CAB_Para6",
+       "data": 80,
+       "cc": 70,
+       "fmt": "highFreqFormatter"
+      }
+     ]
+    },
+    {
+     "cls": "FIREMAN412",
+     "nux": 12,
+     "name": "FIREMAN 412",
+     "category": "Electric IR",
+     "params": [
+      {
+       "name": "Level",
+       "key": "CAB_Para4",
+       "data": 78,
+       "cc": 68,
+       "fmt": "decibelMPPro"
+      },
+      {
+       "name": "Low Cut",
+       "key": "CAB_Para5",
+       "data": 79,
+       "cc": 69,
+       "fmt": "lowFreqFormatter"
+      },
+      {
+       "name": "High Cut",
+       "key": "CAB_Para6",
+       "data": 80,
+       "cc": 70,
+       "fmt": "highFreqFormatter"
+      }
+     ]
+    },
+    {
+     "cls": "RECT412",
+     "nux": 13,
+     "name": "RECT 412",
+     "category": "Electric IR",
+     "params": [
+      {
+       "name": "Level",
+       "key": "CAB_Para4",
+       "data": 78,
+       "cc": 68,
+       "fmt": "decibelMPPro"
+      },
+      {
+       "name": "Low Cut",
+       "key": "CAB_Para5",
+       "data": 79,
+       "cc": 69,
+       "fmt": "lowFreqFormatter"
+      },
+      {
+       "name": "High Cut",
+       "key": "CAB_Para6",
+       "data": 80,
+       "cc": 70,
+       "fmt": "highFreqFormatter"
+      }
+     ]
+    },
+    {
+     "cls": "DIE412",
+     "nux": 14,
+     "name": "DIE412",
+     "category": "Electric IR",
+     "params": [
+      {
+       "name": "Level",
+       "key": "CAB_Para4",
+       "data": 78,
+       "cc": 68,
+       "fmt": "decibelMPPro"
+      },
+      {
+       "name": "Low Cut",
+       "key": "CAB_Para5",
+       "data": 79,
+       "cc": 69,
+       "fmt": "lowFreqFormatter"
+      },
+      {
+       "name": "High Cut",
+       "key": "CAB_Para6",
+       "data": 80,
+       "cc": 70,
+       "fmt": "highFreqFormatter"
+      }
+     ]
+    },
+    {
+     "cls": "MATCH212",
+     "nux": 15,
+     "name": "MATCH212",
+     "category": "Electric IR",
+     "params": [
+      {
+       "name": "Level",
+       "key": "CAB_Para4",
+       "data": 78,
+       "cc": 68,
+       "fmt": "decibelMPPro"
+      },
+      {
+       "name": "Low Cut",
+       "key": "CAB_Para5",
+       "data": 79,
+       "cc": 69,
+       "fmt": "lowFreqFormatter"
+      },
+      {
+       "name": "High Cut",
+       "key": "CAB_Para6",
+       "data": 80,
+       "cc": 70,
+       "fmt": "highFreqFormatter"
+      }
+     ]
+    },
+    {
+     "cls": "UBER412",
+     "nux": 16,
+     "name": "UBER412",
+     "category": "Electric IR",
+     "params": [
+      {
+       "name": "Level",
+       "key": "CAB_Para4",
+       "data": 78,
+       "cc": 68,
+       "fmt": "decibelMPPro"
+      },
+      {
+       "name": "Low Cut",
+       "key": "CAB_Para5",
+       "data": 79,
+       "cc": 69,
+       "fmt": "lowFreqFormatter"
+      },
+      {
+       "name": "High Cut",
+       "key": "CAB_Para6",
+       "data": 80,
+       "cc": 70,
+       "fmt": "highFreqFormatter"
+      }
+     ]
+    },
+    {
+     "cls": "BS410",
+     "nux": 17,
+     "name": "BS410",
+     "category": "Electric IR",
+     "params": [
+      {
+       "name": "Level",
+       "key": "CAB_Para4",
+       "data": 78,
+       "cc": 68,
+       "fmt": "decibelMPPro"
+      },
+      {
+       "name": "Low Cut",
+       "key": "CAB_Para5",
+       "data": 79,
+       "cc": 69,
+       "fmt": "lowFreqFormatter"
+      },
+      {
+       "name": "High Cut",
+       "key": "CAB_Para6",
+       "data": 80,
+       "cc": 70,
+       "fmt": "highFreqFormatter"
+      }
+     ]
+    },
+    {
+     "cls": "A212Pro",
+     "nux": 18,
+     "name": "A212",
+     "category": "Electric IR",
+     "params": [
+      {
+       "name": "Level",
+       "key": "CAB_Para4",
+       "data": 78,
+       "cc": 68,
+       "fmt": "decibelMPPro"
+      },
+      {
+       "name": "Low Cut",
+       "key": "CAB_Para5",
+       "data": 79,
+       "cc": 69,
+       "fmt": "lowFreqFormatter"
+      },
+      {
+       "name": "High Cut",
+       "key": "CAB_Para6",
+       "data": 80,
+       "cc": 70,
+       "fmt": "highFreqFormatter"
+      }
+     ]
+    },
+    {
+     "cls": "M1960AHW",
+     "nux": 19,
+     "name": "M1960AHW",
+     "category": "Electric IR",
+     "params": [
+      {
+       "name": "Level",
+       "key": "CAB_Para4",
+       "data": 78,
+       "cc": 68,
+       "fmt": "decibelMPPro"
+      },
+      {
+       "name": "Low Cut",
+       "key": "CAB_Para5",
+       "data": 79,
+       "cc": 69,
+       "fmt": "lowFreqFormatter"
+      },
+      {
+       "name": "High Cut",
+       "key": "CAB_Para6",
+       "data": 80,
+       "cc": 70,
+       "fmt": "highFreqFormatter"
+      }
+     ]
+    },
+    {
+     "cls": "M1936",
+     "nux": 20,
+     "name": "M1936",
+     "category": "Electric IR",
+     "params": [
+      {
+       "name": "Level",
+       "key": "CAB_Para4",
+       "data": 78,
+       "cc": 68,
+       "fmt": "decibelMPPro"
+      },
+      {
+       "name": "Low Cut",
+       "key": "CAB_Para5",
+       "data": 79,
+       "cc": 69,
+       "fmt": "lowFreqFormatter"
+      },
+      {
+       "name": "High Cut",
+       "key": "CAB_Para6",
+       "data": 80,
+       "cc": 70,
+       "fmt": "highFreqFormatter"
+      }
+     ]
+    },
+    {
+     "cls": "BUDDA112",
+     "nux": 21,
+     "name": "BUDDA112",
+     "category": "Electric IR",
+     "params": [
+      {
+       "name": "Level",
+       "key": "CAB_Para4",
+       "data": 78,
+       "cc": 68,
+       "fmt": "decibelMPPro"
+      },
+      {
+       "name": "Low Cut",
+       "key": "CAB_Para5",
+       "data": 79,
+       "cc": 69,
+       "fmt": "lowFreqFormatter"
+      },
+      {
+       "name": "High Cut",
+       "key": "CAB_Para6",
+       "data": 80,
+       "cc": 70,
+       "fmt": "highFreqFormatter"
+      }
+     ]
+    },
+    {
+     "cls": "Z212",
+     "nux": 22,
+     "name": "Z212",
+     "category": "Electric IR",
+     "params": [
+      {
+       "name": "Level",
+       "key": "CAB_Para4",
+       "data": 78,
+       "cc": 68,
+       "fmt": "decibelMPPro"
+      },
+      {
+       "name": "Low Cut",
+       "key": "CAB_Para5",
+       "data": 79,
+       "cc": 69,
+       "fmt": "lowFreqFormatter"
+      },
+      {
+       "name": "High Cut",
+       "key": "CAB_Para6",
+       "data": 80,
+       "cc": 70,
+       "fmt": "highFreqFormatter"
+      }
+     ]
+    },
+    {
+     "cls": "SUPERVERB410",
+     "nux": 23,
+     "name": "SUPERVERB410",
+     "category": "Electric IR",
+     "params": [
+      {
+       "name": "Level",
+       "key": "CAB_Para4",
+       "data": 78,
+       "cc": 68,
+       "fmt": "decibelMPPro"
+      },
+      {
+       "name": "Low Cut",
+       "key": "CAB_Para5",
+       "data": 79,
+       "cc": 69,
+       "fmt": "lowFreqFormatter"
+      },
+      {
+       "name": "High Cut",
+       "key": "CAB_Para6",
+       "data": 80,
+       "cc": 70,
+       "fmt": "highFreqFormatter"
+      }
+     ]
+    },
+    {
+     "cls": "VIBROKING310",
+     "nux": 24,
+     "name": "VIBROKING310",
+     "category": "Electric IR",
+     "params": [
+      {
+       "name": "Level",
+       "key": "CAB_Para4",
+       "data": 78,
+       "cc": 68,
+       "fmt": "decibelMPPro"
+      },
+      {
+       "name": "Low Cut",
+       "key": "CAB_Para5",
+       "data": 79,
+       "cc": 69,
+       "fmt": "lowFreqFormatter"
+      },
+      {
+       "name": "High Cut",
+       "key": "CAB_Para6",
+       "data": 80,
+       "cc": 70,
+       "fmt": "highFreqFormatter"
+      }
+     ]
+    },
+    {
+     "cls": "AGLDB810",
+     "nux": 25,
+     "name": "AGL_DB810",
+     "category": "Bass IR",
+     "params": [
+      {
+       "name": "Level",
+       "key": "CAB_Para4",
+       "data": 78,
+       "cc": 68,
+       "fmt": "decibelMPPro"
+      },
+      {
+       "name": "Low Cut",
+       "key": "CAB_Para5",
+       "data": 79,
+       "cc": 69,
+       "fmt": "lowFreqFormatter"
+      },
+      {
+       "name": "High Cut",
+       "key": "CAB_Para6",
+       "data": 80,
+       "cc": 70,
+       "fmt": "highFreqFormatter"
+      }
+     ]
+    },
+    {
+     "cls": "AMPSV212",
+     "nux": 26,
+     "name": "AMP_SV212",
+     "category": "Bass IR",
+     "params": [
+      {
+       "name": "Level",
+       "key": "CAB_Para4",
+       "data": 78,
+       "cc": 68,
+       "fmt": "decibelMPPro"
+      },
+      {
+       "name": "Low Cut",
+       "key": "CAB_Para5",
+       "data": 79,
+       "cc": 69,
+       "fmt": "lowFreqFormatter"
+      },
+      {
+       "name": "High Cut",
+       "key": "CAB_Para6",
+       "data": 80,
+       "cc": 70,
+       "fmt": "highFreqFormatter"
+      }
+     ]
+    },
+    {
+     "cls": "AMPSV410",
+     "nux": 27,
+     "name": "AMP_SV410",
+     "category": "Bass IR",
+     "params": [
+      {
+       "name": "Level",
+       "key": "CAB_Para4",
+       "data": 78,
+       "cc": 68,
+       "fmt": "decibelMPPro"
+      },
+      {
+       "name": "Low Cut",
+       "key": "CAB_Para5",
+       "data": 79,
+       "cc": 69,
+       "fmt": "lowFreqFormatter"
+      },
+      {
+       "name": "High Cut",
+       "key": "CAB_Para6",
+       "data": 80,
+       "cc": 70,
+       "fmt": "highFreqFormatter"
+      }
+     ]
+    },
+    {
+     "cls": "AMPSV810",
+     "nux": 28,
+     "name": "AMP_SV810",
+     "category": "Bass IR",
+     "params": [
+      {
+       "name": "Level",
+       "key": "CAB_Para4",
+       "data": 78,
+       "cc": 68,
+       "fmt": "decibelMPPro"
+      },
+      {
+       "name": "Low Cut",
+       "key": "CAB_Para5",
+       "data": 79,
+       "cc": 69,
+       "fmt": "lowFreqFormatter"
+      },
+      {
+       "name": "High Cut",
+       "key": "CAB_Para6",
+       "data": 80,
+       "cc": 70,
+       "fmt": "highFreqFormatter"
+      }
+     ]
+    },
+    {
+     "cls": "BASSGUY410",
+     "nux": 29,
+     "name": "BASSGUY410",
+     "category": "Bass IR",
+     "params": [
+      {
+       "name": "Level",
+       "key": "CAB_Para4",
+       "data": 78,
+       "cc": 68,
+       "fmt": "decibelMPPro"
+      },
+      {
+       "name": "Low Cut",
+       "key": "CAB_Para5",
+       "data": 79,
+       "cc": 69,
+       "fmt": "lowFreqFormatter"
+      },
+      {
+       "name": "High Cut",
+       "key": "CAB_Para6",
+       "data": 80,
+       "cc": 70,
+       "fmt": "highFreqFormatter"
+      }
+     ]
+    },
+    {
+     "cls": "EDEN410",
+     "nux": 30,
+     "name": "EDEN410",
+     "category": "Bass IR",
+     "params": [
+      {
+       "name": "Level",
+       "key": "CAB_Para4",
+       "data": 78,
+       "cc": 68,
+       "fmt": "decibelMPPro"
+      },
+      {
+       "name": "Low Cut",
+       "key": "CAB_Para5",
+       "data": 79,
+       "cc": 69,
+       "fmt": "lowFreqFormatter"
+      },
+      {
+       "name": "High Cut",
+       "key": "CAB_Para6",
+       "data": 80,
+       "cc": 70,
+       "fmt": "highFreqFormatter"
+      }
+     ]
+    },
+    {
+     "cls": "MKB410",
+     "nux": 31,
+     "name": "MKB410",
+     "category": "Bass IR",
+     "params": [
+      {
+       "name": "Level",
+       "key": "CAB_Para4",
+       "data": 78,
+       "cc": 68,
+       "fmt": "decibelMPPro"
+      },
+      {
+       "name": "Low Cut",
+       "key": "CAB_Para5",
+       "data": 79,
+       "cc": 69,
+       "fmt": "lowFreqFormatter"
+      },
+      {
+       "name": "High Cut",
+       "key": "CAB_Para6",
+       "data": 80,
+       "cc": 70,
+       "fmt": "highFreqFormatter"
+      }
+     ]
+    },
+    {
+     "cls": "GHBIRDPro",
+     "nux": 32,
+     "name": "G-HBIRD",
+     "category": "Acoustic IR",
+     "params": [
+      {
+       "name": "Level",
+       "key": "CAB_Para4",
+       "data": 78,
+       "cc": 68,
+       "fmt": "decibelMPPro"
+      },
+      {
+       "name": "Low Cut",
+       "key": "CAB_Para5",
+       "data": 79,
+       "cc": 69,
+       "fmt": "lowFreqFormatter"
+      },
+      {
+       "name": "High Cut",
+       "key": "CAB_Para6",
+       "data": 80,
+       "cc": 70,
+       "fmt": "highFreqFormatter"
+      }
+     ]
+    },
+    {
+     "cls": "GJ15Pro",
+     "nux": 33,
+     "name": "G-J15",
+     "category": "Acoustic IR",
+     "params": [
+      {
+       "name": "Level",
+       "key": "CAB_Para4",
+       "data": 78,
+       "cc": 68,
+       "fmt": "decibelMPPro"
+      },
+      {
+       "name": "Low Cut",
+       "key": "CAB_Para5",
+       "data": 79,
+       "cc": 69,
+       "fmt": "lowFreqFormatter"
+      },
+      {
+       "name": "High Cut",
+       "key": "CAB_Para6",
+       "data": 80,
+       "cc": 70,
+       "fmt": "highFreqFormatter"
+      }
+     ]
+    },
+    {
+     "cls": "MD45Pro",
+     "nux": 34,
+     "name": "M-D45",
+     "category": "Acoustic IR",
+     "params": [
+      {
+       "name": "Level",
+       "key": "CAB_Para4",
+       "data": 78,
+       "cc": 68,
+       "fmt": "decibelMPPro"
+      },
+      {
+       "name": "Low Cut",
+       "key": "CAB_Para5",
+       "data": 79,
+       "cc": 69,
+       "fmt": "lowFreqFormatter"
+      },
+      {
+       "name": "High Cut",
+       "key": "CAB_Para6",
+       "data": 80,
+       "cc": 70,
+       "fmt": "highFreqFormatter"
+      }
+     ]
+    }
+   ]
+  },
+  "mod": {
+   "head": "Head_iMOD",
+   "head_data": 6,
+   "head_cc": 6,
+   "items": [
+    {
+     "cls": "ModCE1",
+     "nux": 1,
+     "name": "CE-1",
+     "category": null,
+     "params": [
+      {
+       "name": "Rate",
+       "key": "MOD_Para3",
+       "data": 56,
+       "cc": 49,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Depth",
+       "key": "MOD_Para2",
+       "data": 55,
+       "cc": 48,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Intensity",
+       "key": "MOD_Para1",
+       "data": 54,
+       "cc": 47,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "ModCE2",
+     "nux": 2,
+     "name": "CE-2",
+     "category": null,
+     "params": [
+      {
+       "name": "Rate",
+       "key": "MOD_Para1",
+       "data": 54,
+       "cc": 47,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Depth",
+       "key": "MOD_Para2",
+       "data": 55,
+       "cc": 48,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "STChorusPro",
+     "nux": 3,
+     "name": "ST Chorus",
+     "category": null,
+     "params": [
+      {
+       "name": "Rate",
+       "key": "MOD_Para3",
+       "data": 56,
+       "cc": 49,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Width",
+       "key": "MOD_Para2",
+       "data": 55,
+       "cc": 48,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Intensity",
+       "key": "MOD_Para1",
+       "data": 54,
+       "cc": 47,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "Vibrato",
+     "nux": 4,
+     "name": "Vibrato",
+     "category": null,
+     "params": [
+      {
+       "name": "Rate",
+       "key": "MOD_Para1",
+       "data": 54,
+       "cc": 47,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Depth",
+       "key": "MOD_Para2",
+       "data": 55,
+       "cc": 48,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "FlangerLiteMk2",
+     "nux": 5,
+     "name": "Flanger",
+     "category": null,
+     "params": [
+      {
+       "name": "Rate",
+       "key": "MOD_Para2",
+       "data": 55,
+       "cc": 48,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Width",
+       "key": "MOD_Para3",
+       "data": 56,
+       "cc": 49,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Level",
+       "key": "MOD_Para1",
+       "data": 54,
+       "cc": 47,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Feedback",
+       "key": "MOD_Para4",
+       "data": 57,
+       "cc": 50,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "Phase90LiteMk2",
+     "nux": 6,
+     "name": "Phase 90",
+     "category": null,
+     "params": [
+      {
+       "name": "Speed",
+       "key": "MOD_Para1",
+       "data": 54,
+       "cc": 47,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "Phase100LiteMk2",
+     "nux": 7,
+     "name": "Phase 100",
+     "category": null,
+     "params": [
+      {
+       "name": "Speed",
+       "key": "MOD_Para2",
+       "data": 55,
+       "cc": 48,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Intensity",
+       "key": "MOD_Para1",
+       "data": 54,
+       "cc": 47,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "SCFLiteMk2",
+     "nux": 8,
+     "name": "S.C.F.",
+     "category": null,
+     "params": [
+      {
+       "name": "Speed",
+       "key": "MOD_Para1",
+       "data": 54,
+       "cc": 47,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Width",
+       "key": "MOD_Para2",
+       "data": 55,
+       "cc": 48,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Intensity",
+       "key": "MOD_Para4",
+       "data": 57,
+       "cc": 50,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Mode",
+       "key": "MOD_Para3",
+       "data": 56,
+       "cc": 49,
+       "fmt": "scfMode"
+      }
+     ]
+    },
+    {
+     "cls": "VibeLiteMk2",
+     "nux": 9,
+     "name": "U-Vibe",
+     "category": null,
+     "params": [
+      {
+       "name": "Rate",
+       "key": "MOD_Para1",
+       "data": 54,
+       "cc": 47,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Depth",
+       "key": "MOD_Para2",
+       "data": 55,
+       "cc": 48,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Mode",
+       "key": "MOD_Para3",
+       "data": 56,
+       "cc": 49,
+       "fmt": "vibeModePro"
+      }
+     ]
+    },
+    {
+     "cls": "TremoloLiteMk2",
+     "nux": 10,
+     "name": "Tremolo",
+     "category": null,
+     "params": [
+      {
+       "name": "Rate",
+       "key": "MOD_Para1",
+       "data": 54,
+       "cc": 47,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Depth",
+       "key": "MOD_Para2",
+       "data": 55,
+       "cc": 48,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "SCH1LiteMk2",
+     "nux": 11,
+     "name": "SCH-1",
+     "category": null,
+     "params": [
+      {
+       "name": "Rate",
+       "key": "MOD_Para1",
+       "data": 54,
+       "cc": 47,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Depth",
+       "key": "MOD_Para2",
+       "data": 55,
+       "cc": 48,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Tone",
+       "key": "MOD_Para3",
+       "data": 56,
+       "cc": 49,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    }
+   ]
+  },
+  "delay": {
+   "head": "Head_iDLY",
+   "head_data": 7,
+   "head_cc": 7,
+   "items": [
+    {
+     "cls": "AnalogDelayLiteMk2",
+     "nux": 1,
+     "name": "Analog",
+     "category": null,
+     "params": [
+      {
+       "name": "Time",
+       "key": "DLY_Para1",
+       "data": 61,
+       "cc": 53,
+       "fmt": "tempoProAnalog"
+      },
+      {
+       "name": "Repeat",
+       "key": "DLY_Para2",
+       "data": 62,
+       "cc": 54,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Mix",
+       "key": "DLY_Para3",
+       "data": 63,
+       "cc": 55,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "DigitalDelayLiteV2",
+     "nux": 2,
+     "name": "Digital",
+     "category": null,
+     "params": [
+      {
+       "name": "Time",
+       "key": "DLY_Para1",
+       "data": 61,
+       "cc": 53,
+       "fmt": "tempoProAnalog"
+      },
+      {
+       "name": "Repeat",
+       "key": "DLY_Para2",
+       "data": 62,
+       "cc": 54,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Mix",
+       "key": "DLY_Para3",
+       "data": 63,
+       "cc": 55,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "ModDelayLiteMk2",
+     "nux": 3,
+     "name": "Modulation",
+     "category": null,
+     "params": [
+      {
+       "name": "Time",
+       "key": "DLY_Para1",
+       "data": 61,
+       "cc": 53,
+       "fmt": "tempoProMod"
+      },
+      {
+       "name": "Repeat",
+       "key": "DLY_Para2",
+       "data": 62,
+       "cc": 54,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Mix",
+       "key": "DLY_Para3",
+       "data": 63,
+       "cc": 55,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Mod",
+       "key": "DLY_Para4",
+       "data": 64,
+       "cc": 56,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "TapeEchoLiteMk2",
+     "nux": 4,
+     "name": "Tape Echo",
+     "category": null,
+     "params": [
+      {
+       "name": "Time",
+       "key": "DLY_Para1",
+       "data": 61,
+       "cc": 53,
+       "fmt": "tempoProTapeEcho"
+      },
+      {
+       "name": "Repeat",
+       "key": "DLY_Para2",
+       "data": 62,
+       "cc": 54,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Mix",
+       "key": "DLY_Para3",
+       "data": 63,
+       "cc": 55,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "PhiDelayLiteMk2",
+     "nux": 5,
+     "name": "Phi Delay",
+     "category": null,
+     "params": [
+      {
+       "name": "Time",
+       "key": "DLY_Para1",
+       "data": 61,
+       "cc": 53,
+       "fmt": "tempoPro"
+      },
+      {
+       "name": "Repeat",
+       "key": "DLY_Para2",
+       "data": 62,
+       "cc": 54,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Mix",
+       "key": "DLY_Para3",
+       "data": 63,
+       "cc": 55,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    }
+   ]
+  },
+  "reverb": {
+   "head": "Head_iRVB",
+   "head_data": 8,
+   "head_cc": 8,
+   "items": [
+    {
+     "cls": "RoomReverbLiteMk2",
+     "nux": 1,
+     "name": "Room",
+     "category": null,
+     "params": [
+      {
+       "name": "Decay",
+       "key": "RVB_Para1",
+       "data": 70,
+       "cc": 61,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Level",
+       "key": "RVB_Para2",
+       "data": 71,
+       "cc": 62,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Tone",
+       "key": "RVB_Para3",
+       "data": 72,
+       "cc": 63,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "HallReverbLiteMk2",
+     "nux": 2,
+     "name": "Hall",
+     "category": null,
+     "params": [
+      {
+       "name": "Decay",
+       "key": "RVB_Para1",
+       "data": 70,
+       "cc": 61,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Level",
+       "key": "RVB_Para2",
+       "data": 71,
+       "cc": 62,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Tone",
+       "key": "RVB_Para3",
+       "data": 72,
+       "cc": 63,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "PlateReverb",
+     "nux": 3,
+     "name": "Plate",
+     "category": null,
+     "params": [
+      {
+       "name": "Level",
+       "key": "RVB_Para2",
+       "data": 71,
+       "cc": 62,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Decay",
+       "key": "RVB_Para1",
+       "data": 70,
+       "cc": 61,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "SpringReverb",
+     "nux": 4,
+     "name": "Spring",
+     "category": null,
+     "params": [
+      {
+       "name": "Level",
+       "key": "RVB_Para2",
+       "data": 71,
+       "cc": 62,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Decay",
+       "key": "RVB_Para1",
+       "data": 70,
+       "cc": 61,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    },
+    {
+     "cls": "DampReverbLiteMk2",
+     "nux": 5,
+     "name": "Damp",
+     "category": null,
+     "params": [
+      {
+       "name": "Decay",
+       "key": "RVB_Para1",
+       "data": 70,
+       "cc": 61,
+       "fmt": "percentageMPPro"
+      },
+      {
+       "name": "Level",
+       "key": "RVB_Para2",
+       "data": 71,
+       "cc": 62,
+       "fmt": "percentageMPPro"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "drums": [
+  {
+   "category": "Rock",
+   "name": "Standard",
+   "value": 0
+  },
+  {
+   "category": "Rock",
+   "name": "Swing Rock",
+   "value": 1
+  },
+  {
+   "category": "Rock",
+   "name": "Power Beat",
+   "value": 2
+  },
+  {
+   "category": "Rock",
+   "name": "Smooth",
+   "value": 3
+  },
+  {
+   "category": "Rock",
+   "name": "Mega Drive",
+   "value": 4
+  },
+  {
+   "category": "Rock",
+   "name": "Hard Rock",
+   "value": 5
+  },
+  {
+   "category": "Rock",
+   "name": "Boogie",
+   "value": 6
+  },
+  {
+   "category": "Country",
+   "name": "Walk Line",
+   "value": 7
+  },
+  {
+   "category": "Country",
+   "name": "Blue Grass",
+   "value": 8
+  },
+  {
+   "category": "Country",
+   "name": "Country",
+   "value": 9
+  },
+  {
+   "category": "Country",
+   "name": "Waltz",
+   "value": 10
+  },
+  {
+   "category": "Country",
+   "name": "Train",
+   "value": 11
+  },
+  {
+   "category": "Country",
+   "name": "Country Rock",
+   "value": 12
+  },
+  {
+   "category": "Country",
+   "name": "Slowly",
+   "value": 13
+  },
+  {
+   "category": "Blues",
+   "name": "Slow Blues",
+   "value": 14
+  },
+  {
+   "category": "Blues",
+   "name": "Chicago",
+   "value": 15
+  },
+  {
+   "category": "Blues",
+   "name": "R&B",
+   "value": 16
+  },
+  {
+   "category": "Blues",
+   "name": "Blues Rock",
+   "value": 17
+  },
+  {
+   "category": "Blues",
+   "name": "Road Train",
+   "value": 18
+  },
+  {
+   "category": "Blues",
+   "name": "Shuffle",
+   "value": 19
+  },
+  {
+   "category": "Metal",
+   "name": "2X Bass",
+   "value": 20
+  },
+  {
+   "category": "Metal",
+   "name": "Close Beat",
+   "value": 21
+  },
+  {
+   "category": "Metal",
+   "name": "Heavy Bass",
+   "value": 22
+  },
+  {
+   "category": "Metal",
+   "name": "Fast",
+   "value": 23
+  },
+  {
+   "category": "Metal",
+   "name": "Holy Case",
+   "value": 24
+  },
+  {
+   "category": "Metal",
+   "name": "Open Hat",
+   "value": 25
+  },
+  {
+   "category": "Metal",
+   "name": "Epic",
+   "value": 26
+  },
+  {
+   "category": "Funk",
+   "name": "Bounce",
+   "value": 27
+  },
+  {
+   "category": "Funk",
+   "name": "East Coast",
+   "value": 28
+  },
+  {
+   "category": "Funk",
+   "name": "New Mann",
+   "value": 29
+  },
+  {
+   "category": "Funk",
+   "name": "R&B Funk",
+   "value": 30
+  },
+  {
+   "category": "Funk",
+   "name": "80s Funk",
+   "value": 31
+  },
+  {
+   "category": "Funk",
+   "name": "Soul",
+   "value": 32
+  },
+  {
+   "category": "Funk",
+   "name": "Uncle Jam",
+   "value": 33
+  },
+  {
+   "category": "Jazz",
+   "name": "Blues Jazz",
+   "value": 34
+  },
+  {
+   "category": "Jazz",
+   "name": "Classic 1",
+   "value": 35
+  },
+  {
+   "category": "Jazz",
+   "name": "Classic 2",
+   "value": 36
+  },
+  {
+   "category": "Jazz",
+   "name": "Easy Jazz",
+   "value": 37
+  },
+  {
+   "category": "Jazz",
+   "name": "Fast",
+   "value": 38
+  },
+  {
+   "category": "Jazz",
+   "name": "Walking",
+   "value": 39
+  },
+  {
+   "category": "Jazz",
+   "name": "Smooth",
+   "value": 40
+  },
+  {
+   "category": "Ballad",
+   "name": "Bluesy",
+   "value": 41
+  },
+  {
+   "category": "Ballad",
+   "name": "Grooves",
+   "value": 42
+  },
+  {
+   "category": "Ballad",
+   "name": "Ballad Rock",
+   "value": 43
+  },
+  {
+   "category": "Ballad",
+   "name": "Slow Rock",
+   "value": 44
+  },
+  {
+   "category": "Ballad",
+   "name": "Tutorial",
+   "value": 45
+  },
+  {
+   "category": "Ballad",
+   "name": "R&B Ballad",
+   "value": 46
+  },
+  {
+   "category": "Ballad",
+   "name": "Gospel",
+   "value": 47
+  },
+  {
+   "category": "Pop",
+   "name": "Beach Side",
+   "value": 48
+  },
+  {
+   "category": "Pop",
+   "name": "Big City",
+   "value": 49
+  },
+  {
+   "category": "Pop",
+   "name": "Funky Pop",
+   "value": 50
+  },
+  {
+   "category": "Pop",
+   "name": "Modern",
+   "value": 51
+  },
+  {
+   "category": "Pop",
+   "name": "School Pop",
+   "value": 52
+  },
+  {
+   "category": "Pop",
+   "name": "Motown",
+   "value": 53
+  },
+  {
+   "category": "Pop",
+   "name": "Resistor",
+   "value": 54
+  },
+  {
+   "category": "Reggae",
+   "name": "Sheriff",
+   "value": 55
+  },
+  {
+   "category": "Reggae",
+   "name": "Santeria",
+   "value": 56
+  },
+  {
+   "category": "Reggae",
+   "name": "Reggae 3",
+   "value": 57
+  },
+  {
+   "category": "Reggae",
+   "name": "Reggae 4",
+   "value": 58
+  },
+  {
+   "category": "Reggae",
+   "name": "Reggae 5",
+   "value": 59
+  },
+  {
+   "category": "Reggae",
+   "name": "Reggae 6",
+   "value": 60
+  },
+  {
+   "category": "Reggae",
+   "name": "Reggae 7",
+   "value": 61
+  }
+ ]
+}
