@@ -361,11 +361,34 @@ class Ctl {
   // ---- same volume on all presets
   svStatus() { return { on: !!svCfg.on, value: svCfg.value, busy: this.sv.busy, pending: !!this.sv.timer, msg: this.sv.msg }; }
   svSave(mine) { localStorage.setItem(SVKEY, JSON.stringify({ on: svCfg.on, value: svCfg.value })); if (mine) localStorage.setItem(SVKEY + ".t", String(Date.now() / 1000)); }
+  // A volume change is saved into the playing preset; each other preset gets it the moment it's picked
+  // (saved in place), so the amp never steps through the presets on its own (owner report 2026-12-19).
+  // Only switching the feature on writes all 7 at once (svWriteAll, which steps through them).
   async svSync(amp, n0, live) {
     if (!svCfg.on || this.sv.busy || this.sv.timer || this.cmp.on || n0 === this.sv.slot) return false;
     this.sv.slot = n0;
-    if (live[MASTER_DATA] === svCfg.value) return false;
-    await amp.cc(MASTER_CC, svCfg.value); return true;
+    let changed = false;
+    if (live[MASTER_DATA] !== svCfg.value) { await amp.cc(MASTER_CC, svCfg.value); changed = true; }
+    try { if (await this.svStoreHere(amp, n0, live)) changed = true; }
+    catch (e) { this.sv.msg = "Couldn't save the volume: " + e.message; }
+    return changed;
+  }
+  // Save the shared volume into preset n0 while it's the one playing (no switching). Never when the live
+  // sound has unsaved edits (anything besides the volume differs from the stored preset).
+  async svStoreHere(amp, n0, live) {
+    const value = svCfg.value, stored = await this.storedPayload(n0);
+    if (stored[MASTER_DATA] === value) return false;
+    const a = [...live], b = [...stored]; a[MASTER_DATA] = b[MASTER_DATA] = 0;
+    if (!same(a, b)) return false;
+    this.sv.busy = true;
+    try {
+      addBackup(n0 + 1, stored, "before the shared volume");
+      await amp.cc(MASTER_CC, value); await amp.save(n0);
+      const nw = await amp.readStored(n0); this.stored[n0] = nw;
+      if (nw[MASTER_DATA] !== value) throw new AmpError(`preset ${n0 + 1} kept volume ${nw[MASTER_DATA]}`);
+    } finally { this.sv.busy = false; }
+    this.sv.msg = `Saved into preset ${n0 + 1} at ${new Date().toTimeString().slice(0, 5)}; the others get it when you next pick them.`;
+    return true;
   }
   svSlider(val) {
     svCfg.value = clamp(Math.round(val), 0, 100); this.svSave(true);
@@ -375,7 +398,12 @@ class Ctl {
   svFlush() {
     this.sv.timer = null;
     if (this.cmp.on) { this.sv.timer = setTimeout(() => this.svFlush(), 3000); return; }
-    this.lock(() => this.svWriteAll(this.ensure())).catch(e => { this.sv.msg = "Couldn't write all presets: " + e.message; });
+    this.lock(async () => {
+      const amp = this.ensure(), [n0, live] = await amp.readCurrent();
+      this.sv.slot = n0;
+      if (!(await this.svStoreHere(amp, n0, live)) && (await this.storedPayload(n0))[MASTER_DATA] !== svCfg.value)
+        this.sv.msg = `Preset ${n0 + 1} has unsaved edits, so its stored volume wasn't changed.`;
+    }).catch(e => { this.sv.msg = "Couldn't save the volume: " + e.message; });
   }
   async svWriteAll(amp) {
     const value = svCfg.value; this.sv.busy = true;

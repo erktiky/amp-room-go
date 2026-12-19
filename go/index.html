@@ -504,9 +504,9 @@ function renderSv(sv) {
   if (!sv) return;
   $("svOn").checked = sv.on; $("svCard").classList.toggle("off", !sv.on);
   $("svOut").innerHTML = !sv.on
-    ? "Off: each preset keeps its own volume. On: the Volume slider above sets one volume for all 7 presets, saved into each, so it stays after switching presets and after the amp is off. Balance presets with their Cab Level."
+    ? "Off: each preset keeps its own volume. On: the Volume slider above sets one volume for all 7 presets: it's saved into the preset that's playing, and into each other preset the moment you pick it (no flipping through presets). Balance presets with their Cab Level."
     : (sv.busy ? "Writing the volume into all 7 presets… (the amp steps through them for a few seconds)"
-       : sv.pending ? `Volume <b>${dB(sv.value)}</b>: saving it into all presets in a moment…`
+       : sv.pending ? `Volume <b>${dB(sv.value)}</b>: saving it into this preset in a moment…`
        : `All presets play at <b>${dB(sv.value)}</b>. ${sv.msg || ""}`)
       + "<br>Balance presets with their Cab Level, ideally at 0 dB or below (PC playing mode adds its boost on top).";
 }
